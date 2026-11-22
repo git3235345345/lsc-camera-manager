@@ -1,0 +1,47 @@
+# Deployment and recovery
+
+This is a source repository for an already integrated, verified device. It is
+not an unattended installer and does not contain firmware images or a generic
+SD-card hack. Do not flash arbitrary devices using these files.
+
+## Before updating a matching device
+
+- Verify SoC, sensor, the native executable fingerprint and expected SDK exports.
+- Keep a private, usable firmware/configuration backup and recovery access.
+- Preserve real auth, Telegram, CA, Wi-Fi and startup configuration. Examples are
+  placeholders and must not overwrite provisioned settings.
+- Build locally and record output hashes. Validate boot, recording/pre-recording,
+  snapshot delivery, network rollback and guardian operation on matching hardware.
+
+## Storage-aware update
+
+CONFIG has only 256 KiB. Stage new files in RAM, check available internal space,
+copy one program to a `.new` file, compare it, set permissions, then rename it
+atomically. Never replace a good version after a failed or partial copy.
+A deleted executable or module can continue occupying flash while an old process
+maps it. Restart the relevant process in a controlled maintenance window to
+release the old mapping before attempting another update.
+
+Programs and real configuration live in `/etc/config/camera-manager`; runtime
+state lives in `/tmp/camera-manager`. Keep the durable alert directory private.
+The original, device-specific boot hook must call `boot.sh` at the correct point
+before the native app starts. That hook and private `root.shadow` are intentionally
+not distributed here. Read the startup scripts rather than assuming a generic
+firmware installation layout.
+
+## After updating
+
+Check `/api/status`, runtime heartbeats, frame progression and actual MP4/JPEG
+files. Wait through the startup grace before treating a quiet watchdog as proof
+of healthy monitoring. Confirm Telegram responses and empty queues after tests.
+Verify the configuration again after a complete boot, without changing hardware
+or mount state blindly.
+
+## Rollback
+
+Keep prior scripts, programs and web assets outside the repository in a private
+backup. Stop guardian supervision before deliberately reverting to a version
+without the new heartbeats: remove its executable permission, terminate guardian,
+and let the supervising loop exit. Restore the matched prior bundle atomically,
+then restart through the established device startup path. Retain credentials and
+your device's network configuration. Validate reachability and recording again.

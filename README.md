@@ -1,2 +1,73 @@
-# lsc-camera-manager
-Local management, motion recording and Telegram monitoring for a verified LSC Anyka AK3918AV130 camera.
+# LSC Camera Manager
+
+Local management, motion recording and Telegram notifications for a verified
+LSC indoor camera using the Anyka AK3918AV130 and GC20C3 sensor.
+
+**Status:** private hardware-specific project. The current implementation was
+validated on one camera; this is not a universal firmware or a flash installer.
+The management interface is in Dutch.
+
+## Features
+
+- Full HD H.264 recording with five seconds of pre-recording and configurable
+  post-recording. A guarded RAM patch expands the native video ring to 4 MiB.
+- Original 640×360 JPEG snapshots taken about one second after motion, sent as
+  Telegram documents. Full HD software JPEG conversion is intentionally inactive.
+- Local authenticated web management, lightweight live preview, image settings,
+  network configuration with rollback, file access and restart control.
+- An independent guardian monitors HTTP responses, camera and Telegram
+  heartbeats, frame progress, SD health, and completed recording files.
+- Durable bounded fault notifications, recovery messages, retries, and restart
+  limits. See [monitoring](docs/monitoring.md) for exact behavior and limitations.
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `src/` | Native ARM sources; shared module, web server and guardian |
+| `web/` | Dutch local management interface |
+| `scripts/` | Portable build/check scripts and camera startup integration |
+| `config/examples/` | Placeholders and non-sensitive default settings |
+| `tests/` | Isolated host tests for network rollback and guardian policy |
+| `docs/` | Architecture, build, deployment, security and validation notes |
+
+## Development
+
+```sh
+make check
+```
+
+Requires Python 3, Node.js, a C compiler, Git and POSIX shell. Checks do not
+contact a camera, change real networking, send Telegram messages or use secrets.
+
+For an ARM build, provide a compatible cross-compiler and a **locally obtained**
+copy of the device's uClibc library:
+
+```sh
+CROSS_COMPILE=arm-linux-gnueabi- \
+SDK_LIBC="$PWD/vendor/local/libc.so.0" make build
+```
+
+No vendor binaries are committed. See [build instructions](docs/build.md) and
+[deployment notes](docs/deployment.md) before using generated files on hardware.
+
+## Git workflow
+
+- `main` is the stable integration branch.
+- Use short-lived `codex/<description>` or `feat/<description>` branches and pull
+  requests; prefer squash merges and delete merged feature branches.
+- Use Conventional Commits, such as `fix: preserve DHCP settings on reboot`.
+- Keep the changelog under `Unreleased`; create semantic-version tags only for
+  reviewed releases. No release tag is implied by this initial import.
+- Never commit device credentials, camera recordings, firmware dumps or local
+  build dependencies. See [contribution guidance](CONTRIBUTING.md).
+
+## Security and licensing
+
+The web interface uses HTTP Basic authentication and CSRF protection, not HTTPS.
+Use it only on a trusted local network; use a VPN for remote access. Do not expose
+management or the native camera services directly to the internet.
+
+This repository deliberately has no open-source distribution license yet.
+See [LICENSE](LICENSE), [SECURITY.md](SECURITY.md) and
+[third-party references](docs/provenance.md).

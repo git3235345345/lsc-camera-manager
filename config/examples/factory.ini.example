@@ -1,0 +1,9 @@
+[wifi_station]
+ssid=REPLACE_ME
+passphrase=REPLACE_ME
+ip=
+netmask=
+gateway=
+
+[aging_test]
+aging_value=0
