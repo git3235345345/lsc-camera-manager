@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+PROJECT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$PROJECT_DIR"
+CAMERA_CC=${CC:-${CROSS_COMPILE:-arm-linux-gnueabi-}gcc}
+CAMERA_STRIP=${STRIP:-${CROSS_COMPILE:-arm-linux-gnueabi-}strip}
+: "${SDK_LIBC:?Set SDK_LIBC to the locally obtained camera libc.so.0}"
+[ -f "$SDK_LIBC" ] || { echo "Camera libc not found" >&2; exit 1; }
+OUT_DIR="$PROJECT_DIR/build/camera-manager"
+mkdir -p "$OUT_DIR"
+# The verified native app uses the ARMv5/uClibc ABI, not the host's glibc.
+"$CAMERA_CC" -Os -march=armv5te -marm -fno-builtin -nostdlib -I src \
+  -Wl,--hash-style=sysv,-z,max-page-size=4096 -fno-pie -no-pie \
+  -Wl,--allow-shlib-undefined -Wl,-dynamic-linker,/lib/ld-uClibc.so.0 \
+  -Wl,-e,_start -o "$OUT_DIR/webd" src/start.S src/webd.c src/network.c "$SDK_LIBC"
+"$CAMERA_CC" -Os -march=armv5te -marm -fno-builtin -nostdlib -I src \
+  -Wl,--hash-style=sysv,-z,max-page-size=4096 -shared -fPIC \
+  -Wl,-soname,events.so -o "$OUT_DIR/events.so" src/events_internal.c \
+  src/telegram_internal.c src/buffer_patch.c
+"$CAMERA_CC" -Os -march=armv5te -marm -fno-builtin -nostdlib -I src \
+  -Wl,--hash-style=sysv,-z,max-page-size=4096 -fno-pie -no-pie \
+  -Wl,--allow-shlib-undefined -Wl,-dynamic-linker,/lib/ld-uClibc.so.0 \
+  -Wl,-e,_start -o "$OUT_DIR/guardian" src/start.S src/guardian.c "$SDK_LIBC"
+"$CAMERA_STRIP" "$OUT_DIR/webd" "$OUT_DIR/events.so" "$OUT_DIR/guardian"
+cp scripts/boot.sh scripts/launch.sh web/index.html web/app.js web/style.css "$OUT_DIR/"
+chmod 700 "$OUT_DIR/webd" "$OUT_DIR/guardian" "$OUT_DIR/boot.sh" "$OUT_DIR/launch.sh"
+printf '%s\n' "Build complete: build/camera-manager (credentials and vendor config excluded)"
