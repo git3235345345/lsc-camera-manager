@@ -16,16 +16,29 @@ are required. Network tests/reboots cannot overlap maintenance.
 The event thread pauses triggers and preview capture; Telegram finishes its
 current cycle before pausing. The custom recorder is stopped and deinitialized.
 A shared/exclusive lock prevents overlapping media downloads; open card handles
-or a process working directory on the card cause refusal. The native
-`IPC_APP_format_sd_card()` performs its storage shutdown, exFAT format and remount.
+or a process working directory on the card cause refusal. The SDK storage
+thread is deinitialized, then the block device must be absent from the mount
+table and accept an exclusive open before the external exFAT tool can start.
+If the SDK detector was not initialized (cloud storage disabled), its deinit
+can leave the boot-mounted card present. In that case the exact validated volume
+is explicitly unmounted with flags zero; a busy volume is never forced/detached.
 The extension does not supply a client-selected device or modify the vendor ELF.
 
-The native percentage is not treated as proof of success: the same card must be
-mounted again, a pre-format canary must be gone, and a new write must succeed.
-Only then is success reported. The recorder is initialized and its configured
-mode/pre/post settings reapplied. Interrupted requests are not replayed on boot.
-If native formatting stalls, the page reports an error and recording stays paused
-until native completion; guardian never restarts the camera over an active format.
+A supervised helper saves the actual formatter exit code and output in runtime
+`format-tool.exit` and `format-tool.log`. The helper closes inherited camera
+handles. A separate exit marker avoids losing the result to the vendor SIGCHLD
+handler. Mounted/busy cards and changed identities fail closed. Storage detection
+is reinitialized after the tool finishes, including after a tool error.
+
+The old native `IPC_APP_format_sd_card()` percentage is no longer used. Progress
+shows workflow stages (shutdown, format, remount, verification), not an estimate
+of bytes formatted or time remaining. Success requires tool exit zero, the same
+card mounted specifically as exFAT, disappearance of a pre-format canary, and a
+new fsynced file with matching readback. The recorder is initialized and its
+configured mode/pre/post settings reapplied. Interrupted requests are not replayed
+on boot. The UI shows a progress bar, filesystem and prominent final result.
+If the formatter stalls, the page reports an error and recording stays paused
+until the helper ends; guardian never restarts the camera over an active format.
 Guardian SD write probes and Telegram/card accesses pause during maintenance;
 HTTP supervision and the original hardware watchdog remain active.
 
@@ -46,7 +59,16 @@ backup each time the button is used.
 
 Host tests cover confirmation, identity/mount validation, duplicate requests,
 locking, recorder shutdown/resume, verification failure, changed cards and open
-handles using mocked SDK calls and disposable fixture files. The camera's
-formatter was separately tested against a disposable 16 MiB image, not the
-physical card. A complete real-card erase/remount/recording test remains pending
-until the user chooses to erase its recordings.
+handles using mocked SDK calls and disposable fixture files. Separate subprocess
+tests use a fake formatter on a regular fixture file to check real child exit
+codes, captured diagnostics and mounted-device refusal. No test opens a real
+block device. The native exFAT tool also passed a disposable 16 MiB image test.
+
+The user's initial real-card attempt reached native completion but left FAT32
+and old files intact; canary verification rejected it. A diagnostic retry using
+the same formatter succeeded and removed the old files. The first failure's
+exact tool error was not captured. Investigation found the SDK detector shutdown
+can be a no-op while the independently boot-mounted card remains mounted. The
+new workflow handles that state and removes lazy-unmount ambiguity by requiring
+exclusive device access and recording actual process completion. Real-card validation of this workflow
+is recorded in [validation](validation.md).

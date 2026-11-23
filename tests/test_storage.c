@@ -16,7 +16,7 @@ check(!storage_in_progress(),"cleared job still busy");workflow_tests();return f
 /* Native SDK calls are mocked: these tests can never format a real device. */
 #include "../src/storage_internal.c"
 static void*(*queued_worker)(void*);
-static int format_called,record_stopped,record_started,format_succeeds=1;
+static int format_called,record_stopped,record_started,format_succeeds=1,tool_fails,wrong_fs;
 int pthread_create(pthread_t*t,const void*a,void*(*f)(void*),void*x){(void)t;(void)a;(void)x;queued_worker=f;return 0;}
 int pthread_detach(pthread_t t){(void)t;return 0;}
 unsigned int sleep(unsigned int n){(void)n;return 0;}
@@ -26,10 +26,13 @@ int ht_record_set_record_type(int n){(void)n;return 0;}
 int ht_record_set_record_stream_channel(int n){(void)n;return 0;}
 int ht_record_deinit(void){record_stopped++;return 0;}
 int ht_record_init(void){record_started++;return 0;}
-void IPC_APP_format_sd_card(void){format_called++;check(record_stopped>0,"format before recorder stopped");check(storage_busy(),"format without maintenance");if(format_succeeds){char path[200];snprintf(path,sizeof path,SD_MOUNT "/.camera-format-check-%d-%lu",getpid(),started);unlink(path);}}
-int IPC_APP_get_sd_format_status(void){return 100;}
+void ht_tuya_stream_storage_deinit(void){save(SD_MOUNTS_PATH,"");}
+void ht_tuya_stream_storage_reinit(void){save(SD_MOUNTS_PATH,wrong_fs?SD_DEVICE " " SD_MOUNT " vfat rw 0 0\n":SD_DEVICE " " SD_MOUNT " exfat rw 0 0\n");}
+int storage_format_device(const char*cid,unsigned long start){(void)cid;(void)start;format_called++;check(!storage_device_mounted(),"format while mounted");check(record_stopped>0,"format before recorder stopped");check(storage_busy(),"format without maintenance");if(tool_fails)return 8;if(format_succeeds){char path[200];snprintf(path,sizeof path,SD_MOUNT "/.camera-format-check-%d-%lu",getpid(),started);unlink(path);}return 0;}
 static void prepare_workflow(void){clear_job();queued_worker=0;format_called=record_stopped=record_started=0;save(SD_CID_PATH,"0123456789abcdef0123456789abcdef\n");char cid[33],token[9];long size;check(storage_identity(cid,token,&size),"workflow identity");check(storage_request("FORMATTEREN",token)==1,"workflow request");storage_tick();check(storage_busy()&&queued_worker!=0,"worker not queued");save(RUNTIME "/storage-ack","1");}
 static void workflow_tests(void){char state[400];prepare_workflow();queued_worker(0);check(format_called==1&&record_started==1&&!storage_busy(),"success did not resume recorder");file_read(RUNTIME "/storage-state",state,sizeof state);check(setting_int(state,"PHASE",0)==4,"successful format not verified");
+tool_fails=1;prepare_workflow();queued_worker(0);file_read(RUNTIME "/storage-state",state,sizeof state);check(setting_int(state,"ERROR",0)==8&&record_started==1,"formatter exit status ignored");tool_fails=0;
+wrong_fs=1;prepare_workflow();queued_worker(0);file_read(RUNTIME "/storage-state",state,sizeof state);check(setting_int(state,"ERROR",0)==10,"non-exfat success accepted");wrong_fs=0;
 format_succeeds=0;prepare_workflow();queued_worker(0);file_read(RUNTIME "/storage-state",state,sizeof state);check(setting_int(state,"ERROR",0)==5&&record_started==1,"failed formatter falsely reported success");
 prepare_workflow();int lock=storage_access_lock(0);queued_worker(0);check(!format_called&&!record_stopped&&!storage_busy(),"download did not prevent formatting");if(lock>=0)close(lock);
 prepare_workflow();save(SD_CID_PATH,"1123456789abcdef0123456789abcdef\n");queued_worker(0);check(!format_called&&!record_stopped,"changed card was formatted");

@@ -25,3 +25,14 @@ printf '%s\n' 'PASS isolated network rollback and persistence tests'
   tests/test_storage.c src/storage_api.c -o "$TEST_DIR/test-storage"
 "$TEST_DIR/test-storage"
 printf '%s\n' 'PASS isolated SD identity, confirmation, concurrency and download-lock tests'
+"$HOST_CC" -std=gnu11 -O2 -fno-builtin -DCAMERA_HOST_TEST -I src \
+  -DROOT="\"$TEST_DIR/format\"" -DRUNTIME="\"$TEST_DIR/format/run\"" \
+  -DSD_DEVICE="\"$TEST_DIR/format/device\"" -DSD_MOUNT="\"$TEST_DIR/format/card\"" \
+  -DSD_CID_PATH="\"$TEST_DIR/format/cid\"" \
+  -DSD_PART_PATH="\"$TEST_DIR/format/partition\"" \
+  -DSD_SIZE_PATH="\"$TEST_DIR/format/size\"" \
+  -DSD_MOUNTS_PATH="\"$TEST_DIR/format/mounts\"" \
+  -DSD_FORMATTER="\"$TEST_DIR/format/fake-mkfs\"" \
+  tests/test_storage_format.c src/storage_format.c -o "$TEST_DIR/test-format"
+"$TEST_DIR/test-format"
+printf '%s\n' 'PASS isolated formatter subprocess, exit status, diagnostics and mount refusal tests'
