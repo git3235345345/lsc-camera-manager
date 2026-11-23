@@ -15,6 +15,9 @@ The management interface is in Dutch.
   Telegram documents. Full HD software JPEG conversion is intentionally inactive.
 - Local authenticated web management, lightweight live preview, image settings,
   network configuration with rollback, file access and restart control.
+- Confirmed SD quick-format control, with recording/Telegram maintenance and
+  card identity, active-handle and post-format verification checks. See
+  [SD formatting](docs/storage.md).
 - An independent guardian monitors HTTP responses, camera and Telegram
   heartbeats, frame progress, SD health, and completed recording files.
 - Durable bounded fault notifications, recovery messages, retries, and restart
@@ -28,7 +31,7 @@ The management interface is in Dutch.
 | `web/` | Dutch local management interface |
 | `scripts/` | Portable build/check scripts and camera startup integration |
 | `config/examples/` | Placeholders and non-sensitive default settings |
-| `tests/` | Isolated host tests for network rollback and guardian policy |
+| `tests/` | Isolated host tests for network rollback, guardian and storage policy |
 | `docs/` | Architecture, build, deployment, security and validation notes |
 
 ## Development

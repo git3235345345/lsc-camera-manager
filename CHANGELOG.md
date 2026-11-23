@@ -7,6 +7,9 @@ Commits. No public release has been made.
 
 ### Added
 
+- Confirmed SD quick-format management with native SDK integration, coordinated
+  maintenance, card identity checks and isolated safety/workflow tests.
+
 - Import the validated camera manager, preload module and independent guardian.
 - Local management interface, image controls and network rollback.
 - Full HD motion recording with a 4 MiB video ring and original low-resolution

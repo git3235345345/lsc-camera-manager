@@ -4,3 +4,5 @@
 
 input[type=range]{padding:0;border:0;accent-color:var(--accent)}output{float:right;color:var(--muted);font-weight:400}
 @media(max-width:650px){.metrics{grid-template-columns:1fr}.metrics article{padding:12px 16px}.metrics strong{font-size:22px;margin:2px 0}.metrics small{margin-top:2px}}
+
+.storage-tools{margin-top:28px;padding-top:20px;border-top:1px solid #d5dfe4}.storage-tools small{display:block;margin-top:12px}.danger{background:#a62424;color:#fff}.danger:hover{background:#821b1b}.danger:disabled{opacity:.5;cursor:not-allowed}
