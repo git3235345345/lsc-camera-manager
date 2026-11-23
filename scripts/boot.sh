@@ -7,7 +7,22 @@ mkdir -p "$RUN"
 cp "$BASE/factory.ini" /tmp/_ak39_factory.ini
 if [ -f "$BASE/enabled" ]; then
  if [ -s "$BASE/video-hw.ini" ]; then
-  mount --bind "$BASE/video-hw.ini" /usr/local/_ht_hw_settings.ini || echo "Video quality override unavailable." >> "$RUN/boot.log"
+  if mount --bind "$BASE/video-hw.ini" /usr/local/_ht_hw_settings.ini; then
+   # service.sh also copies this source at boot; keep the effective INI correct
+   # if this device-specific hook runs after that copy instead of before it.
+   if ! cmp "$BASE/video-hw.ini" /etc/config/_ht_hw_settings.ini >/dev/null 2>&1; then
+    if cp -f "$BASE/video-hw.ini" /etc/config/_ht_hw_settings.ini.new &&
+       cmp "$BASE/video-hw.ini" /etc/config/_ht_hw_settings.ini.new &&
+       chmod 600 /etc/config/_ht_hw_settings.ini.new; then
+     mv -f /etc/config/_ht_hw_settings.ini.new /etc/config/_ht_hw_settings.ini || echo "Effective video configuration unavailable." >> "$RUN/boot.log"
+    else
+     rm -f /etc/config/_ht_hw_settings.ini.new
+     echo "Video configuration copy failed." >> "$RUN/boot.log"
+    fi
+   fi
+  else
+   echo "Video quality override unavailable." >> "$RUN/boot.log"
+  fi
  fi
  magic=$(dd if=/usr/bin/anyka_ipc bs=4 count=1 2>/dev/null | od -An -tx1)
  case "$magic" in

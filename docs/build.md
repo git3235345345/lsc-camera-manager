@@ -34,7 +34,7 @@ compatibility; inspect imported symbols and verify the hardware fingerprint.
 
 The build never installs, flashes, reboots, copies credentials or contacts a device.
 
-## Optional local bitrate override
+## Optional local video override
 
 ```sh
 python3 scripts/prepare-video-config.py \
@@ -45,3 +45,8 @@ Use the complete original vendor INI, not an example fragment. The script checks
 main geometry/binding and changes only main target/max bitrate. It preserves the
 rest of the input but is not a full vendor-configuration validator. The original
 and generated file remain ignored. Review before using on hardware.
+
+For the verified 1080p25/4000 profile, use `--kbps 4000 --fps 25`. Changing the
+encoder INI alone does not raise actual sensor FPS on this firmware. The optional
+`quality.conf` sensor control is also required; see [quality study](image-quality-plan.md).
+Keep other models on their verified defaults. This is not an unattended installer.

@@ -7,6 +7,9 @@ Commits. No public release has been made.
 
 ### Added
 
+- Optional verified 1080p25 / 4000 kbit/s profile with guarded SDK sensor-FPS
+  control, runtime telemetry and failure rollback; preserve low-light thresholds.
+
 - Confirmed SD quick-format management with native SDK integration, coordinated
   maintenance, card identity checks and isolated safety/workflow tests.
 

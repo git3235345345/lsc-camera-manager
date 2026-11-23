@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Create a local bitrate override from a complete, locally supplied vendor INI."""
+"""Create a local video override from a complete, locally supplied vendor INI."""
 import argparse
 import os
 from pathlib import Path
 import re
 
 
-def prepare(text, kbps=3000):
-    if not 256 <= kbps <= 3000:
-        raise ValueError("bitrate must be between 256 and 3000 kbit/s")
+def prepare(text, kbps=3000, fps=None):
+    if not 256 <= kbps <= 4000:
+        raise ValueError("bitrate must be between 256 and 4000 kbit/s")
+    if fps is not None and fps not in (15, 25):
+        raise ValueError("fps must be 15 or 25 for the verified profiles")
     headers = list(re.finditer(r"(?m)^\[main_video_0\][ \t]*\r?$", text))
     if len(headers) != 1:
         raise ValueError("expected exactly one main_video_0 section")
@@ -27,6 +29,13 @@ def prepare(text, kbps=3000):
         )
         if count != 1:
             raise ValueError(f"expected exactly one {key} entry")
+    if fps is not None:
+        section, count = re.subn(
+            r"(?m)^([ \t]*fps[ \t]*=[ \t]*)\d+",
+            lambda match: match.group(1) + str(fps), section,
+        )
+        if count != 1:
+            raise ValueError("expected exactly one main fps entry")
     return text[:start] + section + text[end:]
 
 
@@ -35,12 +44,13 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--kbps", type=int, default=3000)
+    parser.add_argument("--fps", type=int, choices=(15, 25), help="main encoder FPS; 25 also requires the matched sensor-FPS control")
     args = parser.parse_args()
     if args.source.resolve() == args.output.resolve():
         parser.error("source and output must be different files")
     try:
         with args.source.open(encoding="utf-8", newline="") as stream:
-            output = prepare(stream.read(), args.kbps)
+            output = prepare(stream.read(), args.kbps, args.fps)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     args.output.parent.mkdir(parents=True, exist_ok=True)

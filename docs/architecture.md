@@ -41,3 +41,10 @@ ELF is patched by `buffer_patch.c`.
 
 Video quality uses a local complete hardware INI override. The 3000 kbit/s AVBR
 setting is a target/limit, not a guarantee of constant bitrate or frame rate.
+
+The optional 25 fps profile also needs `quality.c`: encoder FPS and sensor FPS
+are separate controls on this firmware. The guarded startup change preserves
+all exposure/gain thresholds and the low-FPS level, and reports current sensor
+FPS in runtime `quality-health`. Missing/disabled `quality.conf` preserves the
+vendor profile. `boot.sh` synchronizes the effective hardware INI as well as its
+source binding, because the service normally copies the source only at boot.

@@ -36,3 +36,9 @@ printf '%s\n' 'PASS isolated SD identity, confirmation, concurrency and download
   tests/test_storage_format.c src/storage_format.c -o "$TEST_DIR/test-format"
 "$TEST_DIR/test-format"
 printf '%s\n' 'PASS isolated formatter subprocess, exit status, diagnostics and mount refusal tests'
+"$HOST_CC" -std=gnu11 -O2 -fno-builtin -DCAMERA_HOST_TEST -I src \
+  -DROOT="\"$TEST_DIR/quality\"" -DRUNTIME="\"$TEST_DIR/quality/run\"" \
+  -DVIDEO_HW_CONFIG="\"$TEST_DIR/quality/hardware.ini\"" \
+  tests/test_quality.c -o "$TEST_DIR/test-quality"
+"$TEST_DIR/test-quality"
+printf '%s\n' 'PASS optional sensor FPS guards, profile preservation and SDK failure rollback tests'

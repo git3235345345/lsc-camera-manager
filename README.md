@@ -11,6 +11,8 @@ The management interface is in Dutch.
 
 - Full HD H.264 recording with five seconds of pre-recording and configurable
   post-recording. A guarded RAM patch expands the native video ring to 4 MiB.
+- Optional guarded 1080p25 / 4000 kbit/s profile, with a separate SDK sensor-FPS
+  control that preserves the low-light profile. See [quality study](docs/image-quality-plan.md).
 - Original 640×360 JPEG snapshots taken about one second after motion, sent as
   Telegram documents. Full HD software JPEG conversion is intentionally inactive.
 - Local authenticated web management, lightweight live preview, image settings,

@@ -61,3 +61,13 @@ Hardware validation remains necessary for changes to native SDK integration.
   Telegram, the pending queue cleared, and guardian reported zero faults.
 - A complete software reboot returned at the same address with the card mounted
   as exFAT, both manager workers active and no reported faults (59 s uptime).
+
+## Optional 1080p25 profile — 23 November 2026
+
+The guarded SDK sensor-FPS control and 4000 kbit/s encoder profile passed two
+temporary recording tests and a full persistent-profile reboot. Decoded frame
+counts confirmed approximately 25 fps, rather than relying on SPS/header FPS.
+The post-reboot recording retained five-second pre-roll, JPEG/Telegram worked,
+and no guardian faults or automatic restarts were reported. Original low-light
+FPS and exposure/gain thresholds were retained. See the [quality study and
+remaining physical validation](image-quality-plan.md).

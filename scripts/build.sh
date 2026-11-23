@@ -16,7 +16,7 @@ mkdir -p "$OUT_DIR"
 "$CAMERA_CC" -Os -march=armv5te -marm -fno-builtin -nostdlib -I src \
   -Wl,--hash-style=sysv,-z,max-page-size=4096 -shared -fPIC \
   -Wl,-soname,events.so -o "$OUT_DIR/events.so" src/events_internal.c \
-  src/telegram_internal.c src/buffer_patch.c src/storage_internal.c src/storage_format.c
+  src/telegram_internal.c src/buffer_patch.c src/storage_internal.c src/storage_format.c src/quality.c
 "$CAMERA_CC" -Os -march=armv5te -marm -fno-builtin -nostdlib -I src \
   -Wl,--hash-style=sysv,-z,max-page-size=4096 -fno-pie -no-pie \
   -Wl,--allow-shlib-undefined -Wl,-dynamic-linker,/lib/ld-uClibc.so.0 \
