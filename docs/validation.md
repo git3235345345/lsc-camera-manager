@@ -43,9 +43,21 @@ Hardware validation remains necessary for changes to native SDK integration.
   archive members fully read. A separate pre-update internal recovery bundle was
   also copied and hash-checked. Neither backup is tracked by Git.
 - Native exFAT tool successfully formatted a disposable 16 MiB image and wrote
-  the expected exFAT boot signature; the physical card was not formatted.
+  the expected exFAT boot signature; the physical card was initially left untouched.
 - Isolated host tests verify card identity/mount, confirmation, locking,
   concurrent requests and mocked native shutdown/format/verification/resume,
   including a formatter that reports completion without erasing anything.
-- Full physical-card format and subsequent recording/Telegram validation remain
-  pending explicit user erasure. See [storage](storage.md).
+- The user then chose real formatting. The original native progress completed
+  without erasing FAT32; canary verification correctly rejected that attempt.
+- The fixed workflow was deployed and successfully formatted the real 64 GB card
+  as exFAT, with formatter exit zero, canary disappearance and fsynced matching
+  readback. Runtime `EXPLICIT_UNMOUNT=1` confirmed that SDK deinit had left the
+  independently boot-mounted card present; the new normal-unmount fallback was
+  exercised successfully. The vendor formatter wrapper used for diagnosis was
+  removed before this test. See [storage](storage.md).
+- After the fixed workflow, a new 1920×1080 H.264/AAC MP4 was downloaded and
+  parsed successfully (14.741 s). Its start timestamp was five seconds before
+  the synthetic motion trigger. The corresponding JPEG was delivered to
+  Telegram, the pending queue cleared, and guardian reported zero faults.
+- A complete software reboot returned at the same address with the card mounted
+  as exFAT, both manager workers active and no reported faults (59 s uptime).

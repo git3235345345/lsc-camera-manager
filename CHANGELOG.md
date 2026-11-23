@@ -17,6 +17,12 @@ Commits. No public release has been made.
 - Durable fault/recovery notifications and bounded automatic recovery.
 - Portable build entry points, isolated host tests, CI and repository hygiene.
 
+### Fixed
+
+- Safely release boot-mounted SD cards when the disabled cloud storage detector
+  does not unmount them. Capture the real formatter exit status and diagnostics,
+  require exFAT and matching readback, and show a progress bar and final result.
+
 ### Known limitations
 
 - One verified firmware target; no universal flashing or automatic deployment.
