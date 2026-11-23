@@ -36,3 +36,16 @@ verified device, not a claim that CI emulates the complete camera.
 
 Host CI checks network commit/rollback and guardian policy using isolated files.
 Hardware validation remains necessary for changes to native SDK integration.
+
+## SD format control — 23 November 2026
+
+- Private non-media SD backup: 103 files, SHA-256 matched camera/laptop and all
+  archive members fully read. A separate pre-update internal recovery bundle was
+  also copied and hash-checked. Neither backup is tracked by Git.
+- Native exFAT tool successfully formatted a disposable 16 MiB image and wrote
+  the expected exFAT boot signature; the physical card was not formatted.
+- Isolated host tests verify card identity/mount, confirmation, locking,
+  concurrent requests and mocked native shutdown/format/verification/resume,
+  including a formatter that reports completion without erasing anything.
+- Full physical-card format and subsequent recording/Telegram validation remain
+  pending explicit user erasure. See [storage](storage.md).

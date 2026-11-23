@@ -12,11 +12,11 @@ mkdir -p "$OUT_DIR"
 "$CAMERA_CC" -Os -march=armv5te -marm -fno-builtin -nostdlib -I src \
   -Wl,--hash-style=sysv,-z,max-page-size=4096 -fno-pie -no-pie \
   -Wl,--allow-shlib-undefined -Wl,-dynamic-linker,/lib/ld-uClibc.so.0 \
-  -Wl,-e,_start -o "$OUT_DIR/webd" src/start.S src/webd.c src/network.c "$SDK_LIBC"
+  -Wl,-e,_start -o "$OUT_DIR/webd" src/start.S src/webd.c src/network.c src/storage_api.c "$SDK_LIBC"
 "$CAMERA_CC" -Os -march=armv5te -marm -fno-builtin -nostdlib -I src \
   -Wl,--hash-style=sysv,-z,max-page-size=4096 -shared -fPIC \
   -Wl,-soname,events.so -o "$OUT_DIR/events.so" src/events_internal.c \
-  src/telegram_internal.c src/buffer_patch.c
+  src/telegram_internal.c src/buffer_patch.c src/storage_internal.c
 "$CAMERA_CC" -Os -march=armv5te -marm -fno-builtin -nostdlib -I src \
   -Wl,--hash-style=sysv,-z,max-page-size=4096 -fno-pie -no-pie \
   -Wl,--allow-shlib-undefined -Wl,-dynamic-linker,/lib/ld-uClibc.so.0 \

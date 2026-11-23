@@ -15,3 +15,13 @@ HOST_CC=${HOST_CC:-cc}
   tests/test_network.c src/network.c -o "$TEST_DIR/test-network"
 "$TEST_DIR/test-network"
 printf '%s\n' 'PASS isolated network rollback and persistence tests'
+"$HOST_CC" -std=gnu11 -O2 -fno-builtin -DCAMERA_HOST_TEST -I src \
+  -DROOT="\"$TEST_DIR/storage\"" -DRUNTIME="\"$TEST_DIR/storage/run\"" \
+  -DSD_MOUNT="\"$TEST_DIR/storage/card\"" \
+  -DSD_CID_PATH="\"$TEST_DIR/storage/cid\"" \
+  -DSD_PART_PATH="\"$TEST_DIR/storage/partition\"" \
+  -DSD_SIZE_PATH="\"$TEST_DIR/storage/size\"" \
+  -DSD_MOUNTS_PATH="\"$TEST_DIR/storage/mounts\"" \
+  tests/test_storage.c src/storage_api.c -o "$TEST_DIR/test-storage"
+"$TEST_DIR/test-storage"
+printf '%s\n' 'PASS isolated SD identity, confirmation, concurrency and download-lock tests'
