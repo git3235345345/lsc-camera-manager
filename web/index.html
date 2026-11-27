@@ -1,1 +1,365 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LSC · Camerabeheer</title><link rel="stylesheet" href="/style.css"><body><main><header><div class="brand">LSC <span>CAMERABEHEER</span></div><span id="connection" class="badge warn">Verbinden…</span></header><section class="intro"><p class="eyebrow">JOUW CAMERA, LOKAAL BEHEERD</p><h1>Een oogje in het zeil.</h1><p>Beheer beweging, meldingen en opslag vanaf je eigen netwerk.</p></section><div id="notice" role="status" aria-live="polite"></div><section class="metrics"><article id="storageCard"><span>Opslag</span><strong id="storage">—</strong><small id="storageDetail">Wordt opgehaald</small></article><article id="recordCard"><span>Video-opname</span><strong id="recordState">—</strong><small id="timing">—</small><button type="button" id="recordAction" class="metric-action">Opname inschakelen</button></article><article id="telegramCard"><span>Telegram</span><strong id="telegramState">—</strong><small id="lastSend">—</small></article></section><nav aria-label="Beheeronderdelen"><button class="selected" data-tab="home">Overzicht</button><button data-tab="image">Beeld</button><button data-tab="recording">Opname</button><button data-tab="telegram">Telegram</button><button data-tab="network">Netwerk</button><button data-tab="files">Bestanden</button></nav><section id="home" class="panel"><div class="section-head"><div><h2>Wat er nu gebeurt</h2><p>Actueel beeld · ongeveer één beeld per seconde, zonder geluid. Pauzeert tijdens beweging of opname.</p></div><button id="previewToggle" class="secondary">Beeld pauzeren</button></div><div class="preview-box empty" id="previewBox"><img id="livePreview" alt="Actueel camerabeeld"><span id="previewState">Beeld wordt opgehaald…</span></div><div class="health-grid"><div><small>Bewegingsdetectie</small><strong id="workerState">Controleren…</strong></div><div><small>Systeembewaking</small><strong id="guardianState">Controleren…</strong><small id="guardianDetail"></small></div><div><small>Laatste beweging</small><strong id="lastMotion">—</strong></div><div><small>Sinds herstart</small><strong id="uptime">—</strong></div></div><details class="maintenance"><summary>Onderhoud</summary><div class="actions"><button id="reboot" class="secondary">Camera herstarten</button><small>De camera is tijdens de herstart even niet bereikbaar.</small></div></details></section><section id="image" class="panel hidden"><h2>Beeld afstellen</h2><p>Wijzig de richting, helderheid en kleuren. Je ziet het resultaat binnen enkele seconden.</p><div class="preview-box"><img id="imagePreview" alt="Voorvertoning van de beeldinstellingen"></div><form id="imageForm"><div class="fields"><label class="toggle"><input name="flip" type="checkbox"> Verticaal omdraaien</label><label class="toggle"><input name="mirror" type="checkbox"> Horizontaal spiegelen</label><label>Helderheid <output id="brightnessValue">50</output><input name="brightness" type="range" min="0" max="100" value="50"></label><label>Contrast <output id="contrastValue">50</output><input name="contrast" type="range" min="0" max="100" value="50"></label><label>Kleurverzadiging <output id="saturationValue">50</output><input name="saturation" type="range" min="0" max="100" value="50"></label><label>Nachtzicht<select name="night_mode"><option value="auto">Automatisch</option><option value="color">Kleur</option><option value="ir">Zwart-wit (IR)</option></select><small>De IR-cut schakelt automatisch. De IR-LED's zijn verwijderd; zonder externe IR-verlichting blijft het nachtbeeld donker.</small></label></div><div class="actions"><button type="submit">Beeldinstellingen bewaren</button><button type="button" id="imageReset" class="secondary">Standaardwaarden invullen</button></div><small>Instellingen blijven bewaard na een herstart. De standaardwaarden worden pas toegepast na bewaren.</small></form></section><section id="recording" class="panel hidden"><div class="section-head"><div><h2>Opnemen bij beweging</h2><p>De camera bewaart de aanloop en blijft nog even opnemen als het weer rustig is.</p></div><button class="secondary test">Testgebeurtenis</button></div><form id="recordForm"><label class="toggle"><input name="enabled" type="checkbox"> Bewegingsopname inschakelen</label><label class="toggle"><input name="human" type="checkbox"> Alleen personen (NPU)</label><div class="fields"><label>Voorloop<select name="pre"><option value="0">Geen voorloop</option><option value="1">1 seconde</option><option value="2">2 seconden</option><option value="3">3 seconden</option><option value="4">4 seconden</option><option value="5">5 seconden</option></select></label><label>Naloop in seconden<input name="post" type="number" min="1" max="120" required><small>Na de laatste beweging, van 1 tot 120 seconden.</small></label></div><p class="hint">Video wordt op de SD-kaart opgeslagen. De werkelijke voorloop kan iets afwijken doordat video bij een volledig startbeeld begint.</p><button type="submit">Opname-instellingen bewaren</button></form><div class="detect-card"><h3>Detectie</h3><p>Kies wat de camera als gebeurtenis ziet en waar.</p><form id="detectForm"><div class="fields"><label>Modus<select name="mode"><option value="human">Personen (NPU)</option><option value="motion">Beweging</option><option value="both">Beide</option></select></label><label>Gevoeligheid personen <output id="humanSensValue">2</output><input name="human_sensitivity" type="range" min="0" max="4" value="2" step="1"></label><label>Gevoeligheid beweging <output id="motionSensValue">2</output><input name="motion_sensitivity" type="range" min="0" max="4" value="2" step="1"></label><label>Detectie-interval in seconden<input name="interval" type="number" min="1" max="30" value="1" required></label><label>Cooldown in seconden<input name="cooldown" type="number" min="0" max="3600" value="0"><small>Na een gebeurtenis even niet opnieuw.</small></label><label>Max per uur<input name="max_hour" type="number" min="0" max="60" value="0"><small>0 = onbeperkt.</small></label><label>Max per dag<input name="max_day" type="number" min="0" max="500" value="0"><small>0 = onbeperkt.</small></label></div><label class="toggle"><input name="area_on" type="checkbox"> Detectiegebied gebruiken</label><label class="toggle"><input name="area_invert" type="checkbox"> Detecteer buiten het gebied</label><div class="area-tools"><label>Tekenmodus<select id="areaMode"><option value="rect">Rechthoek</option><option value="poly">Polygoon</option><option value="brush">Brush</option></select></label><label>Preset<select id="areaPreset"><option value="">Kies een preset</option><option value="full">Volledig beeld</option><option value="center">Midden</option><option value="lower">Onderste helft</option></select></label><button type="button" id="areaNew" class="secondary">Nieuwe zone</button><button type="button" id="areaUndo" class="secondary">Ongedaan</button></div><div class="area-editor"><img id="areaPreview" src="/preview.jpg" alt="Voorvertoning detectiegebied"><canvas id="areaCanvas" width="640" height="360"></canvas></div><small id="areaHint">Teken één of meer zones. Rechthoek: slepen. Polygoon: klik punten en sluit met dubbelklik of bij het eerste punt. Brush: sleep vrij. Het gebied begrenst de beweging; in personenmodus moet er beweging in het gebied zijn voordat een NPU-melding start. De NPU zelf kijkt volledig beeld.</small><input type="hidden" name="area_x" value="0"><input type="hidden" name="area_y" value="0"><input type="hidden" name="area_w" value="100"><input type="hidden" name="area_h" value="100"><input type="hidden" name="area_points" value=""><div class="actions"><button type="submit">Detectie-instellingen bewaren</button><button type="button" id="areaClear" class="secondary">Gebied wissen</button></div><div class="det-live"><h4>Live detectie</h4><div><span>Persoon</span><strong id="detHuman">—</strong></div><div><span>Beweging</span><strong id="detMotion">—</strong></div><div><span>Laatste event</span><span id="detLast">—</span></div><div><span>Vandaag / uur</span><span id="detCounts">—</span></div><p id="detTestState" class="hint"></p><button type="button" id="detTest" class="secondary">Test 30 s</button></div></form></div><div class="storage-tools"><h3>SD-kaart formatteren</h3><p>Verwijdert alle bestanden op de SD-kaart, inclusief opnamen, foto’s en eventuele back-ups. Bewaar belangrijke bestanden eerst op je computer. Instellingen van de camera blijven intern bewaard.</p><p id="storageStatus" role="status">SD-kaart wordt gecontroleerd…</p><progress id="storageProgress" max="100" value="0" class="hidden" aria-label="Voortgang SD-kaart formatteren"></progress><button id="formatStorage" class="danger" type="button" disabled>SD-kaart formatteren</button><small>Opnamen en verzendingen pauzeren tijdens het formatteren. Laat de camera aan en de kaart zitten. Dit is geen beveiligde gegevenswissing.</small></div></section><section id="telegram" class="panel hidden"><h2>Een foto zodra er iets gebeurt</h2><p>De foto wordt ongeveer één seconde na de eerste bewegingsmelding gemaakt. Telegram ontvangt het originele JPEG-bestand op 640×360. De camera gebruikt hiervoor de ingebouwde fotofunctie; de verzending duurt enkele seconden.</p><form id="telegramForm"><label class="toggle"><input name="enabled" type="checkbox"> Foto’s naar Telegram sturen</label><div class="fields"><label>Bot-token<input name="token" type="password" autocomplete="new-password" placeholder="Leeg laten om het huidige token te behouden"><small id="tokenState">—</small></label><label>Chat-ID<input name="chat" inputmode="numeric" autocomplete="off" required></label></div><div class="actions"><button type="submit">Telegram bewaren</button><button type="button" class="secondary test">Testfoto versturen</button></div></form><p class="hint">Storingen en herstel worden ook via deze bot gemeld, ook als bewegingsfoto’s uitstaan. De camera bewaart maximaal 24 storingsberichten intern en probeert bij een tijdelijke verbindingsfout opnieuw. Zonder SD-kaart blijven alleen enkele recente foto’s tijdelijk in het geheugen.</p></section><section id="network" class="panel hidden"><h2>Verbinding met je thuisnetwerk</h2><p>Een wijziging kan de verbinding kort onderbreken. Bevestig binnen 90 seconden dat je de camera weer kunt bereiken; anders worden de vorige instellingen hersteld.</p><div id="networkPending" class="pending hidden"><strong>Nieuwe verbinding controleren</strong><p id="networkCountdown"></p><button id="confirmNetwork">Deze verbinding behouden</button></div><form id="networkForm"><div class="fields"><label>Wifi-netwerk<input name="ssid" maxlength="32" required autocomplete="off"></label><label>Wifi-wachtwoord<input name="psk" type="password" autocomplete="new-password" placeholder="Leeg laten om het huidige wachtwoord te behouden"></label><label>IP-adres ontvangen<select name="dhcp"><option value="1">Automatisch via de router</option><option value="0">Vast IP-adres</option></select></label><label>Vast IP-adres<input name="ip" placeholder="192.0.2.33"></label><label>Subnetmasker<input name="mask" placeholder="255.255.255.0"></label><label>Gateway<input name="gateway" placeholder="192.0.2.1"></label></div><button type="submit">Netwerk toepassen en testen</button></form></section><section id="files" class="panel hidden"><div class="section-head"><div><h2>Recente bestanden</h2><p>Bekijk of download de laatste opnames en snapshots.</p></div><button id="refreshFiles" class="secondary">Vernieuwen</button></div><video id="player" class="hidden" controls preload="none"></video><img id="photo" class="hidden" alt="Geselecteerde snapshot"><div id="fileList" class="file-list">Bestanden worden geladen.</div></section><footer>Volledig op je camera · Beheer blijft beschikbaar zonder SD-kaart</footer></main><script src="/app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSC Camera</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4.5 8.5h2.2l1.2-2h8.2l1.2 2h2.2A1.5 1.5 0 0 1 21 10v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-8a1.5 1.5 0 0 1 1.5-1.5Z"/><circle cx="12" cy="14" r="3.3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.2"/><path d="m16 10 4.2-2.4v8.8L16 14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6Z"/><path d="M10 19a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06-2.12 2.12-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.36 1.1V21h-3v-.1A1.7 1.7 0 0 0 9.6 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06-2.12-2.12.06-.06A1.7 1.7 0 0 0 6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.36H4v-3h.1A1.7 1.7 0 0 0 5.4 9.6a1.7 1.7 0 0 0 .34-1.87l-.06-.06 2.12-2.12.06.06A1.7 1.7 0 0 0 9.6 6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .36-1.1V4h3v.1A1.7 1.7 0 0 0 15 5.4a1.7 1.7 0 0 0 1.87-.34l.06-.06 2.12 2.12-.06.06A1.7 1.7 0 0 0 19.4 9c.2.36.5.7.9.9.3.2.7.3 1.1.3h.1v3h-.1a1.7 1.7 0 0 0-1.1.36 1.7 1.7 0 0 0-.9 1.44Z" transform="translate(-1.5 -1.5) scale(1.12)"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 4H4v4M16 4h4v4M20 16v4h-4M4 16v4h4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-4.8"/></symbol>
+  <symbol id="i-hdd" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 13h18"/><circle cx="7" cy="16" r="1"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.5 18-3.2-7.3L3 10.5 21 3Z"/><path d="M10.3 13.7 21 3"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a15 15 0 0 1 18 0M6 12.5a10.5 10.5 0 0 1 12 0M9 16a5.5 5.5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.8L3.5 17.3a2.1 2.1 0 0 0 3 3l5.2-5.2a4.5 4.5 0 0 0 5.8-6l-3 3-2.8-2.8 3-3Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m4 20 4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/><path d="m13.5 7.5 3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 21 20H3L12 4Z"/><path d="M12 10v4M12 17h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <button class="brand" data-page="live" aria-label="Go to live view">
+      <span class="brand-mark"><svg class="icon"><use href="#i-camera"/></svg></span>
+      <span class="brand-text">LSC</span>
+    </button>
+    <nav class="mainnav" aria-label="Main navigation">
+      <button class="active" data-page="live">Live</button>
+      <button data-page="events">Events</button>
+      <button data-page="settings">Settings</button>
+    </nav>
+    <div class="topmeta">
+      <span id="connection" class="status-pill"><i></i><span id="connectionText">Connecting…</span></span>
+      <span class="meta" id="topIp">—</span>
+      <span class="meta" id="topUptime">—</span>
+      <time id="clock">—</time>
+      <button id="openSettings" class="icon-btn" aria-label="Open settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+    </div>
+  </header>
+
+  <main>
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+    <section id="page-live" class="page">
+      <div class="page-head">
+        <div><h1>Live</h1><p><span id="cameraName">Camera</span> · <span id="liveIp">—</span></p></div>
+        <div class="head-actions">
+          <button id="snapshotBtn" class="btn"><svg class="icon"><use href="#i-camera"/></svg>Snapshot</button>
+          <button id="recordToggle" class="btn danger"><svg class="icon"><use href="#i-pause"/></svg>Stop recording</button>
+        </div>
+      </div>
+
+      <div class="live-layout">
+        <section id="livePlayer" class="player" aria-label="Live camera view">
+          <img id="livePreview" alt="Live camera view">
+          <div class="player-top">
+            <span class="live-badge"><i></i>LIVE <em>±3 fps</em></span>
+            <span id="previewTime" class="player-time">—</span>
+          </div>
+          <div class="player-bottom">
+            <div class="chips">
+              <span class="chip" id="recordChip"><i class="dot red"></i><span id="recordChipText">Recording</span></span>
+              <span class="chip" id="detectChip"><i class="dot green"></i><span id="detectChipText">Detection: people</span></span>
+              <span class="chip" id="storageChip"><i class="dot blue"></i><span id="storageChipText">SD card</span></span>
+            </div>
+            <div class="player-actions">
+              <button id="previewToggle" class="round-btn" aria-label="Pause preview" title="Pause preview"><svg class="icon"><use href="#i-pause"/></svg></button>
+              <button id="snapshotBtn2" class="round-btn" aria-label="Take snapshot" title="Snapshot"><svg class="icon"><use href="#i-camera"/></svg></button>
+              <button id="nightQuick" class="round-btn" aria-label="Night mode settings" title="Night mode"><svg class="icon"><use href="#i-moon"/></svg></button>
+              <button id="fullscreen" class="round-btn" aria-label="Fullscreen" title="Fullscreen"><svg class="icon"><use href="#i-expand"/></svg></button>
+            </div>
+          </div>
+          <div id="previewState" class="preview-state hidden">Loading preview…</div>
+        </section>
+
+        <aside class="side">
+          <section class="panel">
+            <h2 class="panel-title">Status</h2>
+            <div class="status-row"><span class="status-label"><svg class="icon"><use href="#i-shield"/></svg>Camera</span><span class="status-value" id="statusCamera">—</span></div>
+            <div class="status-row"><span class="status-label"><svg class="icon"><use href="#i-video"/></svg>Recording</span><span class="status-value" id="statusRecord">—</span></div>
+            <div class="status-row"><span class="status-label"><svg class="icon"><use href="#i-camera"/></svg>Detection</span><span class="status-value" id="statusDetection">—</span></div>
+            <div class="status-row"><span class="status-label"><svg class="icon"><use href="#i-hdd"/></svg>Storage</span><span class="status-value" id="statusStorage">—</span></div>
+            <div class="status-row"><span class="status-label"><svg class="icon"><use href="#i-send"/></svg>Telegram</span><span class="status-value" id="statusTelegram">—</span></div>
+            <div class="status-row"><span class="status-label"><svg class="icon"><use href="#i-clock"/></svg>Last motion</span><span class="status-value" id="statusLastMotion">—</span></div>
+          </section>
+          <section class="panel">
+            <h2 class="panel-title">Quick actions</h2>
+            <div class="quick-list">
+              <button class="quick-btn" id="testEventLive"><svg class="icon"><use href="#i-camera"/></svg><span>Test event</span><span class="chev">›</span></button>
+              <button class="quick-btn" id="detTestQuick"><svg class="icon"><use href="#i-shield"/></svg><span>Run detection test (30 s)</span><span class="chev">›</span></button>
+              <button class="quick-btn" id="maintenanceQuick"><svg class="icon"><use href="#i-wrench"/></svg><span>Maintenance</span><span class="chev">›</span></button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <p class="preview-note">
+        <span>Preview is about 3 frames per second, without audio. For smooth video use <code id="rtspLink">rtsp://192.0.2.33:554/sub_ch</code></span>
+        <button id="copyRtsp" class="link-btn" type="button">Copy RTSP link</button>
+      </p>
+
+      <div class="section-head"><h2>Recent events</h2><button class="link-btn" data-page="events">View all →</button></div>
+      <div id="recentEvents" class="events"><p class="empty">No events yet.</p></div>
+
+      <section class="functions" aria-label="Quick settings">
+        <button class="function" data-settings="recording"><span class="ficon"><svg class="icon"><use href="#i-video"/></svg></span><span class="txt"><span class="name">Recording</span><span class="state" id="fnRecord">—</span></span><svg class="icon gear"><use href="#i-settings"/></svg></button>
+        <button class="function" data-settings="detection"><span class="ficon"><svg class="icon"><use href="#i-camera"/></svg></span><span class="txt"><span class="name">Detection</span><span class="state" id="fnDetection">—</span></span><svg class="icon gear"><use href="#i-settings"/></svg></button>
+        <button class="function" data-settings="notifications"><span class="ficon"><svg class="icon"><use href="#i-send"/></svg></span><span class="txt"><span class="name">Telegram</span><span class="state" id="fnTelegram">—</span></span><svg class="icon gear"><use href="#i-settings"/></svg></button>
+        <button class="function" data-settings="maintenance"><span class="ficon"><svg class="icon"><use href="#i-hdd"/></svg></span><span class="txt"><span class="name">Storage</span><span class="state" id="fnStorage">—</span></span><svg class="icon gear"><use href="#i-settings"/></svg></button>
+        <button class="function" data-settings="network"><span class="ficon"><svg class="icon"><use href="#i-wifi"/></svg></span><span class="txt"><span class="name">Network</span><span class="state" id="fnNetwork">—</span></span><svg class="icon gear"><use href="#i-settings"/></svg></button>
+        <button class="function" data-settings="maintenance"><span class="ficon"><svg class="icon"><use href="#i-wrench"/></svg></span><span class="txt"><span class="name">Maintenance</span><span class="state" id="fnMaintenance">—</span></span><svg class="icon gear"><use href="#i-settings"/></svg></button>
+      </section>
+    </section>
+
+    <section id="page-events" class="page hidden">
+      <div class="page-head">
+        <div><h1>Events</h1><p>Recordings and snapshots from the SD card.</p></div>
+        <button id="refreshFiles" class="btn"><svg class="icon"><use href="#i-refresh"/></svg>Refresh</button>
+      </div>
+      <div class="filters" role="group" aria-label="Filter events">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="video">Recordings</button>
+        <button data-filter="snapshot">Snapshots</button>
+      </div>
+      <div id="eventGrid" class="event-grid"></div>
+      <p id="eventEmpty" class="empty hidden">No events found.</p>
+    </section>
+
+    <section id="page-settings" class="page hidden">
+      <div class="page-head">
+        <div><h1>Settings</h1><p>Image, recording, detection, notifications and network.</p></div>
+      </div>
+      <nav class="subnav" aria-label="Settings sections">
+        <button class="active" data-settings="image">Image</button>
+        <button data-settings="recording">Recording</button>
+        <button data-settings="detection">Detection</button>
+        <button data-settings="notifications">Notifications</button>
+        <button data-settings="network">Network</button>
+        <button data-settings="maintenance">Maintenance</button>
+      </nav>
+
+      <section class="settings-live" aria-label="Live preview">
+        <div class="settings-live-top"><span class="live-badge"><i></i>LIVE <em>±3 fps</em></span><span id="settingsLiveTime">—</span></div>
+        <img id="settingsLivePreview" alt="Live camera view">
+        <div class="settings-live-bottom"><span><i class="dot red"></i><span id="settingsLiveState">Recording</span></span><button class="link-btn" data-page="live">Open live →</button></div>
+      </section>
+
+      <div class="settings-layout">
+        <div class="settings-main">
+          <section id="settings-image" class="settings-panel panel">
+            <h2 class="section-title">Image</h2>
+            <p class="section-sub">Adjust orientation, brightness and color. Changes apply within a few seconds.</p>
+            <div class="image-preview"><img id="imagePreview" src="/preview.jpg" alt="Live camera preview"></div>
+            <form id="imageForm">
+              <div class="form-grid">
+                <label class="switch-row"><span><strong>Flip vertically</strong><small>Rotate the image 180° over the horizontal axis.</small></span><input name="flip" type="checkbox"><i class="switch"></i></label>
+                <label class="switch-row"><span><strong>Mirror horizontally</strong><small>Mirror the image left to right.</small></span><input name="mirror" type="checkbox"><i class="switch"></i></label>
+              </div>
+              <div class="range-grid three">
+                <div class="range-field"><div class="range-head"><label for="brightness">Brightness</label><output id="brightnessValue">50</output></div><input id="brightness" name="brightness" type="range" min="0" max="100" value="50"></div>
+                <div class="range-field"><div class="range-head"><label for="contrast">Contrast</label><output id="contrastValue">50</output></div><input id="contrast" name="contrast" type="range" min="0" max="100" value="50"></div>
+                <div class="range-field"><div class="range-head"><label for="saturation">Saturation</label><output id="saturationValue">50</output></div><input id="saturation" name="saturation" type="range" min="0" max="100" value="50"></div>
+              </div>
+              <label class="field">Night mode
+                <select name="night_mode"><option value="auto">Automatic</option><option value="color">Color</option><option value="ir">Black &amp; white (IR)</option></select>
+                <small>The IR-cut filter switches automatically. The IR LEDs have been removed; without external IR light the night image stays dark.</small>
+              </label>
+              <div class="form-actions"><button class="btn primary" type="submit">Save image settings</button><button class="btn" type="button" id="imageReset">Reset to defaults</button></div>
+              <p class="note">Settings persist across reboots. Defaults are only applied after saving.</p>
+            </form>
+          </section>
+
+          <section id="settings-recording" class="settings-panel panel hidden">
+            <h2 class="section-title">Recording</h2>
+            <p class="section-sub">Keep the moments before and after an event. Detection decides what counts as an event.</p>
+            <form id="recordForm">
+              <label class="switch-row"><span><strong>Motion recording</strong><small>Save a clip when an event is detected.</small></span><input name="enabled" type="checkbox"><i class="switch"></i></label>
+              <input type="hidden" name="human" id="recordHuman" value="0">
+              <div class="form-grid">
+                <label class="field">Pre-roll<select name="pre"><option value="0">No pre-roll</option><option value="1">1 second</option><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option></select></label>
+                <label class="field">Post-roll (seconds)<input name="post" type="number" min="1" max="120" required><small>After the last motion, from 1 to 120 seconds.</small></label>
+              </div>
+              <p class="hint">Video is saved to the SD card. The actual pre-roll can differ slightly because recording starts at a complete keyframe.</p>
+              <div class="form-actions"><button class="btn primary" type="submit">Save recording settings</button><button class="btn" type="button" id="testEvent">Test event</button></div>
+            </form>
+          </section>
+
+          <section id="settings-detection" class="settings-panel panel hidden">
+            <h2 class="section-title">Detection</h2>
+            <p class="section-sub">Choose what counts as an event and where the camera looks.</p>
+            <form id="detectForm">
+              <div class="segmented" id="modeSeg" role="group" aria-label="Detection mode">
+                <button type="button" data-mode="human" class="active">People</button>
+                <button type="button" data-mode="motion">Motion</button>
+                <button type="button" data-mode="both">Both</button>
+                <input type="hidden" name="mode" value="human">
+              </div>
+              <p class="seg-desc">People uses the local NPU. Motion is faster and keeps working if the NPU is temporarily unavailable.</p>
+              <div class="range-grid">
+                <div class="range-field"><div class="range-head"><label for="human_sensitivity">People sensitivity</label><output id="humanSensValue">2</output></div><input id="human_sensitivity" name="human_sensitivity" type="range" min="0" max="4" value="2" step="1"><div class="range-labels"><span>Less sensitive</span><span>More sensitive</span></div></div>
+                <div class="range-field"><div class="range-head"><label for="motion_sensitivity">Motion sensitivity</label><output id="motionSensValue">2</output></div><input id="motion_sensitivity" name="motion_sensitivity" type="range" min="0" max="4" value="2" step="1"><div class="range-labels"><span>Less sensitive</span><span>More sensitive</span></div></div>
+              </div>
+
+              <div class="panel-sub"><h3>Detection area</h3><p>Draw one or more zones. Only motion inside a zone can start a person detection. Drag a corner to adjust.</p></div>
+              <div class="toggle-list">
+                <label class="switch-row"><span><strong>Use detection area</strong><small>Limit detection to the zones below.</small></span><input name="area_on" type="checkbox"><i class="switch"></i></label>
+                <label class="switch-row"><span><strong>Detect outside the area</strong><small>Detect everything except the drawn zones.</small></span><input name="area_invert" type="checkbox"><i class="switch"></i></label>
+              </div>
+              <div class="canvas-bar">
+                <div class="seg-small" id="areaModeSeg"><button type="button" class="active" data-area-mode="rect">Rectangle</button><button type="button" data-area-mode="poly">Polygon</button><button type="button" data-area-mode="brush">Brush</button></div>
+                <span class="spacer"></span>
+                <button type="button" id="areaNew" class="btn">New zone</button>
+                <button type="button" id="areaUndo" class="btn">Undo</button>
+                <select id="areaPreset" class="compact-select"><option value="">Presets</option><option value="full">Full frame</option><option value="center">Center</option><option value="lower">Lower half</option></select>
+              </div>
+              <div class="area-editor"><img id="areaPreview" src="/preview.jpg" alt="Detection area preview"><canvas id="areaCanvas" width="640" height="360"></canvas></div>
+              <div id="zoneList" class="zone-list"></div>
+              <p id="areaHint" class="note">The NPU looks at the full frame; the area limits which motion can start a person detection.</p>
+              <input type="hidden" name="area_x" value="0"><input type="hidden" name="area_y" value="0"><input type="hidden" name="area_w" value="100"><input type="hidden" name="area_h" value="100"><input type="hidden" name="points" value="">
+
+              <details class="advanced">
+                <summary><span>Advanced</span><small id="advSummary">Check interval, cooldown and limits</small></summary>
+                <div class="form-grid">
+                  <label class="field">Check interval (seconds)<input name="interval" type="number" min="1" max="30" value="1" required></label>
+                  <label class="field">Cooldown (seconds)<input name="cooldown" type="number" min="0" max="3600" value="0"><small>Wait after an event before detecting again.</small></label>
+                  <label class="field">Max per hour<input name="max_hour" type="number" min="0" max="60" value="0"><small>0 = unlimited.</small></label>
+                  <label class="field">Max per day<input name="max_day" type="number" min="0" max="500" value="0"><small>0 = unlimited.</small></label>
+                </div>
+              </details>
+
+              <div class="form-actions"><button class="btn primary" type="submit">Save detection settings</button><button class="btn" type="button" id="areaClear">Clear area</button></div>
+            </form>
+
+            <div class="det-live">
+              <h3>Live detection</h3>
+              <div class="side-list">
+                <div class="side-row"><span>Person</span><strong id="detHuman">—</strong></div>
+                <div class="side-row"><span>Motion</span><strong id="detMotion">—</strong></div>
+                <div class="side-row"><span>Last event</span><strong id="detLast">—</strong></div>
+                <div class="side-row"><span>Today / hour</span><strong id="detCounts">—</strong></div>
+              </div>
+              <p id="detTestState" class="note"></p>
+              <button type="button" id="detTest" class="btn"><svg class="icon"><use href="#i-shield"/></svg>Run detection test (30 s)</button>
+              <p class="note">Real recordings and notifications are suppressed during the test.</p>
+            </div>
+          </section>
+
+          <section id="settings-notifications" class="settings-panel panel hidden">
+            <h2 class="section-title">Notifications</h2>
+            <p class="section-sub">Send a photo to Telegram when something happens. Errors and recovery messages use the same bot.</p>
+            <form id="telegramForm">
+              <label class="switch-row"><span><strong>Send photos to Telegram</strong><small>One photo after the first detection of an event.</small></span><input name="enabled" type="checkbox"><i class="switch"></i></label>
+              <div class="form-grid">
+                <label class="field">Bot token<input name="token" type="password" autocomplete="new-password" placeholder="Leave blank to keep the current token"><small id="tokenState">—</small></label>
+                <label class="field">Chat ID<input name="chat" inputmode="numeric" autocomplete="off" required></label>
+              </div>
+              <div class="form-actions"><button class="btn primary" type="submit">Save notification settings</button><button class="btn" type="button" id="testTelegram">Send test photo</button></div>
+            </form>
+            <p class="note">The camera stores up to 24 error messages internally and retries temporary connection failures. Without an SD card only a few recent photos stay in memory.</p>
+          </section>
+
+          <section id="settings-network" class="settings-panel panel hidden">
+            <h2 class="section-title">Network</h2>
+            <p class="section-sub">Changing the network can interrupt the connection. Confirm within 90 seconds or the camera restores the previous settings.</p>
+            <div id="networkPending" class="rollback-banner hidden">
+              <span class="rb-icon"><svg class="icon"><use href="#i-alert"/></svg></span>
+              <div class="rb-txt"><strong>Testing new network settings</strong><span id="networkCountdown">—</span></div>
+              <button id="confirmNetwork" class="btn primary" type="button">Keep this connection</button>
+              <button id="cancelNetwork" class="btn" type="button">Restore now</button>
+            </div>
+            <form id="networkForm">
+              <div class="form-grid">
+                <label class="field">Wi-Fi network<input name="ssid" maxlength="32" required autocomplete="off"></label>
+                <label class="field">Wi-Fi password<input name="psk" type="password" autocomplete="new-password" placeholder="Leave blank to keep the current password"></label>
+                <label class="field">Address assignment<select name="dhcp"><option value="1">Automatic (DHCP)</option><option value="0">Static IP address</option></select></label>
+                <label class="field">Static IP address<input name="ip" placeholder="192.0.2.33"></label>
+                <label class="field">Subnet mask<input name="mask" placeholder="255.255.255.0"></label>
+                <label class="field">Gateway<input name="gateway" placeholder="192.0.2.1"></label>
+              </div>
+              <div class="form-actions"><button class="btn primary" type="submit">Apply and test</button><button id="networkPrevious" class="btn" type="button">Restore previous settings</button></div>
+              <p class="note">The camera keeps the current working configuration until the new one is confirmed. Without a connection it automatically rolls back.</p>
+            </form>
+            <details class="advanced"><summary><span>Advanced</span><small>RTSP and stream details</small></summary><div class="adv-body"><label class="field">RTSP URL<input id="rtspAdvanced" readonly value="rtsp://192.0.2.33:554/sub_ch"></label><button type="button" id="copyRtspAdvanced" class="btn">Copy RTSP URL</button></div></details>
+          </section>
+
+          <section id="settings-maintenance" class="settings-panel panel hidden">
+            <h2 class="section-title">Maintenance</h2>
+            <p class="section-sub">These actions briefly interrupt recording. Destructive actions always ask for confirmation.</p>
+            <div class="panel-sub"><h3>Storage</h3><p id="storageStatus">Checking SD card…</p><progress id="storageProgress" max="100" value="0" class="hidden"></progress></div>
+            <div class="danger-row"><div><strong>Format SD card</strong><small>Deletes all recordings, photos and backups on the card. This cannot be undone.</small></div><button id="formatStorage" class="btn danger" type="button"><svg class="icon"><use href="#i-trash"/></svg>Format…</button></div>
+            <div class="danger-row"><div><strong>Restart camera</strong><small>The camera will be unavailable for about a minute.</small></div><button id="rebootButton" class="btn" type="button"><svg class="icon"><use href="#i-wrench"/></svg>Restart…</button></div>
+            <div class="system-grid">
+              <div><small>Uptime</small><strong id="mUptime">—</strong></div>
+              <div><small>Memory available</small><strong id="mMemory">—</strong></div>
+              <div><small>Detection worker</small><strong id="mWorker">—</strong></div>
+              <div><small>System watchdog</small><strong id="mGuardian">—</strong></div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="settings-side">
+          <section class="panel">
+            <h2 class="panel-title">Status</h2>
+            <div class="side-list">
+              <div class="side-row"><span>Camera</span><strong id="sideCamera">—</strong></div>
+              <div class="side-row"><span>Recording</span><strong id="sideRecording">—</strong></div>
+              <div class="side-row"><span>Storage</span><strong id="sideStorage">—</strong></div>
+              <div class="side-row"><span>Network</span><strong id="sideNetwork">—</strong></div>
+            </div>
+          </section>
+          <section class="panel">
+            <h2 class="panel-title">Safety</h2>
+            <div class="side-list">
+              <div class="side-row"><span>Automatic rollback</span><strong class="ok">90 s</strong></div>
+              <div class="side-row"><span>Previous configuration</span><strong class="ok">Kept</strong></div>
+              <div class="side-row"><span>Destructive actions</span><strong class="ok">Confirmed</strong></div>
+            </div>
+            <p class="note">Network changes are tested before they become permanent. The camera restores itself if it cannot reconnect.</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>LSC Camera · local control · no cloud</span><span id="footerUpdated">—</span></footer>
+</div>
+
+<nav class="bottomnav" aria-label="Main navigation">
+  <button class="active" data-page="live"><svg class="icon"><use href="#i-video"/></svg>Live</button>
+  <button data-page="events"><svg class="icon"><use href="#i-bell"/></svg>Events</button>
+  <button data-page="settings"><svg class="icon"><use href="#i-settings"/></svg>Settings</button>
+</nav>
+
+<div id="modal" class="modal-backdrop hidden">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><span id="modalIcon" class="modal-icon"><svg class="icon"><use href="#i-alert"/></svg></span><div><h2 id="modalTitle">Confirm</h2><p id="modalText"></p></div></div>
+    <div id="modalBody" class="modal-body"></div>
+    <div class="modal-actions"><button id="modalCancel" class="btn" type="button">Cancel</button><button id="modalConfirm" class="btn danger" type="button">Confirm</button></div>
+  </div>
+</div>
+
+<div id="viewer" class="viewer hidden">
+  <div class="viewer-head"><strong id="viewerTitle">Event</strong><div><a id="viewerDownload" class="btn" download>Download</a><button id="viewerClose" class="icon-btn" aria-label="Close viewer"><svg class="icon"><use href="#i-x"/></svg></button></div></div>
+  <video id="viewerVideo" class="hidden" controls preload="none"></video>
+  <img id="viewerPhoto" class="hidden" alt="Selected snapshot">
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

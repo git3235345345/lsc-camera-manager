@@ -22,6 +22,11 @@ mkdir -p "$OUT_DIR"
   -Wl,--allow-shlib-undefined -Wl,-dynamic-linker,/lib/ld-uClibc.so.0 \
   -Wl,-e,_start -o "$OUT_DIR/guardian" src/start.S src/guardian.c "$SDK_LIBC"
 "$CAMERA_STRIP" "$OUT_DIR/webd" "$OUT_DIR/events.so" "$OUT_DIR/guardian"
-cp scripts/boot.sh scripts/launch.sh web/index.html web/app.js web/style.css "$OUT_DIR/"
+cp scripts/boot.sh scripts/launch.sh "$OUT_DIR/"
+rm -f "$OUT_DIR/index.html" "$OUT_DIR/app.js" "$OUT_DIR/style.css"
+gzip -9 -c web/index.html > "$OUT_DIR/index.html.gz"
+gzip -9 -c web/app.js > "$OUT_DIR/app.js.gz"
+gzip -9 -c web/style.css > "$OUT_DIR/style.css.gz"
 chmod 700 "$OUT_DIR/webd" "$OUT_DIR/guardian" "$OUT_DIR/boot.sh" "$OUT_DIR/launch.sh"
+chmod 644 "$OUT_DIR"/*.gz
 printf '%s\n' "Build complete: build/camera-manager (credentials and vendor config excluded)"

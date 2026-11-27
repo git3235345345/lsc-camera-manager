@@ -24,6 +24,9 @@ release the old mapping before attempting another update.
 
 Programs and real configuration live in `/etc/config/camera-manager`; runtime
 state lives in `/tmp/camera-manager`. Keep the durable alert directory private.
+The web UI is installed as `index.html.gz`, `app.js.gz` and `style.css.gz`; `webd`
+serves it with gzip encoding. Do not install the uncompressed sources on the
+camera unless you have verified that CONFIG has enough free space.
 The original, device-specific boot hook must call `boot.sh` at the correct point
 before the native app starts. That hook and private `root.shadow` are intentionally
 not distributed here. Read the startup scripts rather than assuming a generic
@@ -52,10 +55,22 @@ Do not leave `hostapd`/`hack.sh` in the SD root during normal use.
 ## After updating
 
 Check `/api/status`, runtime heartbeats, frame progression and actual MP4/JPEG
-files. Wait through the startup grace before treating a quiet watchdog as proof
-of healthy monitoring. Confirm Telegram responses and empty queues after tests.
+files. The UI, API errors, Telegram captions and guardian alerts are English.
+The SD format confirmation token is `FORMAT`.
+
+Wait through the startup grace before treating a quiet watchdog as proof of
+healthy monitoring. Confirm Telegram responses and empty queues after tests.
 Verify the configuration again after a complete boot, without changing hardware
 or mount state blindly.
+
+## Network changes
+
+Network changes are staged, not applied directly. The camera keeps the previous
+working configuration, applies the proposed settings, and waits up to 90 seconds
+for confirmation. The UI exposes **Keep this connection** and **Restore now**;
+`POST /api/network/confirm` and `POST /api/network/cancel` implement the same
+flow. If confirmation does not arrive, the camera restores the previous settings
+automatically, including after a reboot.
 
 ## Rollback
 

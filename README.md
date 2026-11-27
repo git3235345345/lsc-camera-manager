@@ -5,7 +5,7 @@ LSC indoor camera using the Anyka AK3918AV130 and GC20C3 sensor.
 
 **Status:** private hardware-specific project. The current implementation was
 validated on one camera; this is not a universal firmware or a flash installer.
-The management interface is in Dutch.
+The management interface is in English.
 
 ## Features
 
@@ -15,7 +15,7 @@ The management interface is in Dutch.
   control that preserves the low-light profile. See [quality study](docs/image-quality-plan.md).
 - Original 640×360 JPEG snapshots taken about one second after motion, sent as
   Telegram documents. Full HD software JPEG conversion is intentionally inactive.
-- Optional on-device NPU human detection ("Alleen personen") can trigger the same
+- Optional on-device NPU human detection ("People only") can trigger the same
   snapshot, Telegram and recording pipeline; motion remains the fallback when the
   detector is unavailable. Detection is local; no cloud service is used.
 - Detection is tunable from the web UI: human, motion or both; sensitivity 0–4;
@@ -41,7 +41,7 @@ The management interface is in Dutch.
 | Path | Purpose |
 | --- | --- |
 | `src/` | Native ARM sources; shared module, web server and guardian |
-| `web/` | Dutch local management interface |
+| `web/` | English local management interface |
 | `scripts/` | Portable build/check scripts and camera startup integration |
 | `config/examples/` | Placeholders and non-sensitive default settings |
 | `tests/` | Isolated host tests for network rollback, guardian and storage policy |

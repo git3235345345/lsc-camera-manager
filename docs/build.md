@@ -27,7 +27,11 @@ SDK_LIBC="$PWD/vendor/local/libc.so.0" make build
 host runtime libraries can use its documented `LD_LIBRARY_PATH`; no personal
 machine paths are embedded in the build script.
 
-Output is under ignored `build/camera-manager/`. The binaries intentionally link
+Output is under ignored `build/camera-manager/`. The build packages the web UI
+as `index.html.gz`, `app.js.gz` and `style.css.gz`; `webd` serves those with
+`Content-Encoding: gzip` when the browser advertises gzip support. Keep the
+compressed assets together with `webd`; the uncompressed sources remain in
+`web/` for review. The binaries intentionally link
 against the camera uClibc ABI. The shared module resolves native SDK exports from
 the already-installed camera app. A successful link alone does not verify SDK
 compatibility; inspect imported symbols and verify the hardware fingerprint.

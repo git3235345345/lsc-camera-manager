@@ -76,7 +76,7 @@ fi
       printf 'FAULTS=%d\n' "$((f - 128))" > "$BASE/monitor-state"
       /bin/rm -f "$RUN/guardian-budget"
       for a in "$BASE"/alerts/*.txt; do
-        [ -f "$a" ] && grep -q 'Recording or snapshot' "$a" && /bin/rm -f "$a"
+        [ -f "$a" ] && grep -Eq 'Recording or snapshot|Recording or snapshot' "$a" && /bin/rm -f "$a"
       done
       p=$(pidof guardian 2>/dev/null)
       [ -n "$p" ] && kill $p 2>/dev/null

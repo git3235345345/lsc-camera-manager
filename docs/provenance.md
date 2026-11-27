@@ -1,7 +1,7 @@
 # Provenance and external dependencies
 
 The repository imports the current project-specific C sources, startup scripts
-and Dutch UI from the local working prototype. Historical experiments, media,
+and the UI from the local working prototype. Historical experiments, media,
 credentials, vendor configuration and compiled artifacts are not imported.
 
 Native function declarations and guarded RAM addresses describe the verified

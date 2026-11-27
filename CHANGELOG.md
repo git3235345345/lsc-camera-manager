@@ -24,6 +24,17 @@ Commits. No public release has been made.
 - Durable fault/recovery notifications and bounded automatic recovery.
 - Portable build entry points, isolated host tests, CI and repository hygiene.
 
+### Changed
+
+- Replaced the management UI with an English, camera-first Live / Events /
+  Settings interface, including a gzip-served web bundle, event thumbnails,
+  explicit destructive-action dialogs and a mobile layout that keeps the live
+  preview first.
+- Translated user-facing API errors, Telegram captions and guardian alerts to
+  English. The SD format confirmation token is now `FORMAT`.
+- Added a network cancel endpoint and UI so a staged network change can be
+  rolled back immediately as well as by the automatic timeout.
+
 ### Fixed
 
 - Fixed a NULL dereference in polygon parsing that could crash the camera app

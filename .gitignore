@@ -43,3 +43,6 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local design mockups and camera snapshots.
+/mockup/

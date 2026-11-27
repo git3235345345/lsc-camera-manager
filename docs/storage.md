@@ -1,7 +1,7 @@
 # SD formatting
 
-The Dutch **Opname** panel offers **SD-kaart formatteren**. The user must type
-`FORMATTEREN`; all files on the card are removed, including videos, snapshots,
+The **Maintenance** panel offers **Format SD card**. The user must type
+`FORMAT`; all files on the card are removed, including videos, snapshots,
 old installers and backups. This is quick formatting, not secure erasure.
 The real card is never formatted by CI or during a normal update.
 

@@ -28,7 +28,7 @@ ELF is patched by `buffer_patch.c`.
    process. It uses the native JPEG path, not FFmpeg.
 4. `guardian` is independent of the camera process. It monitors local responses
    and heartbeats and requests bounded, targeted recovery.
-5. `webd` serves the Dutch management UI and handles settings and CSRF checks.
+5. `webd` serves the English management UI and handles settings and CSRF checks.
 
 ## Device paths
 
