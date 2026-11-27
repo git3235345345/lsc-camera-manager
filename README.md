@@ -7,6 +7,20 @@ LSC indoor camera using the Anyka AK3918AV130 and GC20C3 sensor.
 validated on one camera; this is not a universal firmware or a flash installer.
 The management interface is in English.
 
+## Supported hardware and installation reality
+
+This repository is **not a firmware image** and does not contain a generic
+installer. It is a userspace management layer for one verified
+AK3918AV130 / GC20C3 unit. Exact same hardware and firmware are necessary, but
+not sufficient: the device must also provide root access, a tested recovery
+path, a writable `/etc/config`, a device-specific startup hook, and native SDK
+exports/addresses that match the built module.
+
+A new camera with the same model name but a different firmware build is not
+automatically compatible. Do not install this on a camera without a verified
+root and recovery path; a mismatch can brick the device or break recording.
+See [porting and exact-match installation](docs/porting.md).
+
 ## Features
 
 - Full HD H.264 recording with five seconds of pre-recording and configurable
@@ -45,7 +59,7 @@ The management interface is in English.
 | `scripts/` | Portable build/check scripts and camera startup integration |
 | `config/examples/` | Placeholders and non-sensitive default settings |
 | `tests/` | Isolated host tests for network rollback, guardian and storage policy |
-| `docs/` | Architecture, build, deployment, security and validation notes |
+| `docs/` | Architecture, build, deployment, porting, security and validation notes |
 
 ## Development
 

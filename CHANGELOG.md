@@ -24,6 +24,12 @@ Commits. No public release has been made.
 - Durable fault/recovery notifications and bounded automatic recovery.
 - Portable build entry points, isolated host tests, CI and repository hygiene.
 
+### Documentation
+
+- Added an exact-match porting and installation checklist, including the root,
+  recovery, boot-hook and firmware-fingerprint requirements that are not
+  supplied by a retail camera.
+
 ### Changed
 
 - Replaced the management UI with an English, camera-first Live / Events /
