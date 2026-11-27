@@ -107,10 +107,26 @@ fi
  echo "Internal startup completed." >> "$RUN/boot.log"
 ) </dev/null >/dev/null 2>&1 &
 (
- while [ -x "$BASE/guardian" ]; do
-  "$BASE/guardian"
-  sleep 10
- done
+  # The guardian may live on the SD card when /etc/config is too tight.
+  guardian=
+  i=0
+  while [ $i -lt 120 ]; do
+    if [ -x "$BASE/guardian" ]; then
+      guardian="$BASE/guardian"
+      break
+    fi
+    if [ -x /mnt/camera-project/guardian ]; then
+      guardian=/mnt/camera-project/guardian
+      break
+    fi
+    sleep 1
+    i=$((i + 1))
+  done
+  [ -n "$guardian" ] || exit 0
+  while [ -x "$guardian" ]; do
+    "$guardian"
+    sleep 10
+  done
 ) </dev/null >> "$RUN/guardian-start.log" 2>&1 &
 touch "$RUN/booted"
 exit 0

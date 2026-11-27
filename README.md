@@ -19,10 +19,15 @@ The management interface is in Dutch.
   snapshot, Telegram and recording pipeline; motion remains the fallback when the
   detector is unavailable. Detection is local; no cloud service is used.
 - Detection is tunable from the web UI: human, motion or both; sensitivity 0–4;
-  a 1–30 s interval; and a drawable motion area. The NPU human detector itself is
-  full-frame, so the area gates human events by motion and bounds motion detection.
-- Local authenticated web management, lightweight live preview, image settings,
-  network configuration with rollback, file access and restart control.
+  a 1–30 s interval; cooldown and per-hour/per-day event limits; and a drawable
+  area with multiple polygon, brush or rectangle zones, inversion and presets.
+  The NPU human detector itself is full-frame, so the area gates human events by
+  motion and bounds motion detection.
+- A live detection test reports human/motion state and the last event in the UI
+  without storing recordings or sending Telegram messages.
+- Local authenticated web management, lightweight live preview, image settings
+  (including automatic, colour or forced-IR night mode for the motorised IR-cut
+  filter), network configuration with rollback, file access and restart control.
 - Confirmed SD quick-format control, with recording/Telegram maintenance and
   card identity, active-handle and post-format verification checks. See
   [SD formatting](docs/storage.md).

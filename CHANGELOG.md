@@ -7,6 +7,10 @@ Commits. No public release has been made.
 
 ### Added
 
+- Detection cooldown and per-hour/per-day event limits, multiple polygon/brush
+  zones with inversion and presets, a live detection test, and automatic,
+  colour or forced-IR night mode for the motorised IR-cut filter.
+
 - Optional verified 1080p25 / 4000 kbit/s profile with guarded SDK sensor-FPS
   control, runtime telemetry and failure rollback; preserve low-light thresholds.
 
@@ -21,6 +25,10 @@ Commits. No public release has been made.
 - Portable build entry points, isolated host tests, CI and repository hygiene.
 
 ### Fixed
+
+- Fixed a NULL dereference in polygon parsing that could crash the camera app
+  when a detection zone ended without a trailing separator.
+- Start the guardian from the SD card when `/etc/config` is too tight for it.
 
 - Safely release boot-mounted SD cards when the disabled cloud storage detector
   does not unmount them. Capture the real formatter exit status and diagnostics,
