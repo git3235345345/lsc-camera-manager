@@ -36,6 +36,68 @@ if [ -f "$BASE/enabled" ]; then
  esac
 fi
 "$BASE/webd" </dev/null >> "$RUN/web.log" 2>&1 &
+# Time: use a valid RTC first (warm reboot), then keep retrying NTP.
+(
+  LOG="$RUN/time-sync.log"
+  : > "$LOG"
+  y=$(hwclock -r 2>/dev/null | awk '{print $5}')
+  case "$y" in
+   20[2-9][0-9])
+    hwclock -s 2>/dev/null && echo "$(date) system time from RTC ($y)" >> "$LOG"
+    ;;
+  esac
+  while :; do
+    if timeout 20 ntpd -q -p 0.pool.ntp.org -p 1.pool.ntp.org -p 2.pool.ntp.org >/dev/null 2>&1; then
+      hwclock -w 2>/dev/null
+      echo "$(date) NTP OK; RTC written" >> "$LOG"
+      sleep 21600
+    else
+      echo "$(date) NTP unavailable; retry in 5 min" >> "$LOG"
+      sleep 300
+    fi
+    [ "$(wc -c < "$LOG" 2>/dev/null || echo 0)" -gt 65536 ] && { tail -n 80 "$LOG" > "$LOG.tmp"; mv -f "$LOG.tmp" "$LOG"; }
+  done
+) </dev/null >/dev/null 2>&1 &
+# Do not let a recording fault stay latched while recording is deliberately off.
+(
+  while :; do
+    sleep 20
+    en=$(sed -n 's/^ENABLED=//p' "$BASE/settings.conf" 2>/dev/null)
+    f=$(sed -n 's/^FAULTS=//p' "$BASE/monitor-state" 2>/dev/null)
+    case "$f" in ''|*[!0-9]*) f=0 ;; esac
+    if [ "$en" = "0" ] && [ $((f & 128)) -ne 0 ]; then
+      printf 'FAULTS=%d\n' "$((f - 128))" > "$BASE/monitor-state"
+      /bin/rm -f "$RUN/guardian-budget"
+      for a in "$BASE"/alerts/*.txt; do
+        [ -f "$a" ] && grep -q 'Recording or snapshot' "$a" && /bin/rm -f "$a"
+      done
+      p=$(pidof guardian 2>/dev/null)
+      [ -n "$p" ] && kill $p 2>/dev/null
+      echo "$(date) false recording fault cleared while recording is off" >> "$RUN/guardian-guard.log"
+    fi
+  done
+) </dev/null >/dev/null 2>&1 &
+# Hotspot/station watchdog: kick wpa_supplicant and DHCP when the station has no address.
+(
+  while :; do
+    sleep 30
+    [ -f "$BASE/network.pending" ] && continue
+    ip=$(ifconfig wlan0 2>/dev/null | sed -n 's/.*inet addr:\([0-9.]*\).*/\1/p')
+    [ -n "$ip" ] && continue
+    echo "$(date) no wlan0 address; reconnecting" >> "$RUN/network-watchdog.log"
+    if ! pidof wpa_supplicant >/dev/null 2>&1; then
+      [ -s /tmp/wpa.conf ] && wpa_supplicant -B -iwlan0 -Dnl80211 -c/tmp/wpa.conf >/dev/null 2>&1
+    else
+      wpa_cli -iwlan0 reconnect >/dev/null 2>&1
+      wpa_cli -iwlan0 scan >/dev/null 2>&1
+    fi
+    sleep 5
+    if ! pidof udhcpc >/dev/null 2>&1; then
+      udhcpc -i wlan0 -n -q -t 8 >/dev/null 2>&1
+    fi
+    [ "$(wc -c < "$RUN/network-watchdog.log" 2>/dev/null || echo 0)" -gt 32768 ] && { tail -n 50 "$RUN/network-watchdog.log" > "$RUN/network-watchdog.log.tmp"; mv -f "$RUN/network-watchdog.log.tmp" "$RUN/network-watchdog.log"; }
+  done
+) </dev/null >/dev/null 2>&1 &
 (
  sleep 60
  if [ -f "$BASE/root.shadow" ]; then

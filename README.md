@@ -15,6 +15,9 @@ The management interface is in Dutch.
   control that preserves the low-light profile. See [quality study](docs/image-quality-plan.md).
 - Original 640×360 JPEG snapshots taken about one second after motion, sent as
   Telegram documents. Full HD software JPEG conversion is intentionally inactive.
+- Optional on-device NPU human detection ("Alleen personen") can trigger the same
+  snapshot, Telegram and recording pipeline; motion remains the fallback when the
+  detector is unavailable. Detection is local; no cloud service is used.
 - Local authenticated web management, lightweight live preview, image settings,
   network configuration with rollback, file access and restart control.
 - Confirmed SD quick-format control, with recording/Telegram maintenance and
