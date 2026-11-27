@@ -2,6 +2,13 @@
 BASE=/etc/config/camera-manager
 RUN=/tmp/camera-manager
 mkdir -p "$RUN"
+# Keep the boot entry point executable even if a manual copy lost the mode.
+chmod 700 "$BASE/boot.sh" 2>/dev/null
+# Keep a known-good copy so an incomplete deploy cannot leave no entry point.
+if [ ! -f "$BASE/boot.sh.good" ]; then
+ cp "$BASE/boot.sh" "$BASE/boot.sh.good" 2>/dev/null
+ chmod 700 "$BASE/boot.sh.good" 2>/dev/null
+fi
 [ -f "$RUN/booted" ] && exit 0
 "$BASE/webd" --recover-network
 cp "$BASE/factory.ini" /tmp/_ak39_factory.ini
@@ -99,12 +106,22 @@ fi
   done
 ) </dev/null >/dev/null 2>&1 &
 (
- sleep 60
- if [ -f "$BASE/root.shadow" ]; then
-  cp "$BASE/root.shadow" /etc/config/shadow
-  chmod 600 /etc/config/shadow
- fi
- echo "Internal startup completed." >> "$RUN/boot.log"
+  first=1
+  while :; do
+    sleep 60
+    if [ -s "$BASE/root.shadow" ]; then
+      if ! cmp -s "$BASE/root.shadow" /etc/config/shadow; then
+        if cp "$BASE/root.shadow" /etc/config/shadow 2>/dev/null; then
+          chmod 600 /etc/config/shadow
+          echo "$(date) root shadow re-applied" >> "$RUN/root-guard.log"
+        fi
+      fi
+    fi
+    if [ "$first" = 1 ]; then
+      echo "Internal startup completed." >> "$RUN/boot.log"
+      first=0
+    fi
+  done
 ) </dev/null >/dev/null 2>&1 &
 (
   # The guardian may live on the SD card when /etc/config is too tight.

@@ -29,6 +29,26 @@ before the native app starts. That hook and private `root.shadow` are intentiona
 not distributed here. Read the startup scripts rather than assuming a generic
 firmware installation layout.
 
+## Boot entry point and root access
+
+The device hook must invoke the boot script through the shell instead of
+depending on its execute bit alone. The working pattern is:
+
+```sh
+CM_BOOT_SCRIPT=/etc/config/camera-manager/boot.sh
+[ -f "$CM_BOOT_SCRIPT" ] || cp /etc/config/camera-manager/boot.sh.good "$CM_BOOT_SCRIPT" 2>/dev/null
+chmod 700 "$CM_BOOT_SCRIPT" 2>/dev/null
+[ ! -f "$CM_BOOT_SCRIPT" ] || /bin/sh "$CM_BOOT_SCRIPT"
+```
+
+`boot.sh` keeps a known-good `boot.sh.good`, re-applies its own mode, and
+re-applies `root.shadow` to `/etc/config/shadow` every 60 seconds. To change the
+root password, update `root.shadow` and the matching recovery copy on the SD
+card; do not rely on `passwd` alone, because the guard restores `root.shadow`.
+
+Keep the SD recovery hook and a known-good `boot.sh` under `/mnt/recovery`.
+Do not leave `hostapd`/`hack.sh` in the SD root during normal use.
+
 ## After updating
 
 Check `/api/status`, runtime heartbeats, frame progression and actual MP4/JPEG
