@@ -18,6 +18,9 @@ The management interface is in Dutch.
 - Optional on-device NPU human detection ("Alleen personen") can trigger the same
   snapshot, Telegram and recording pipeline; motion remains the fallback when the
   detector is unavailable. Detection is local; no cloud service is used.
+- Detection is tunable from the web UI: human, motion or both; sensitivity 0–4;
+  a 1–30 s interval; and a drawable motion area. The NPU human detector itself is
+  full-frame, so the area gates human events by motion and bounds motion detection.
 - Local authenticated web management, lightweight live preview, image settings,
   network configuration with rollback, file access and restart control.
 - Confirmed SD quick-format control, with recording/Telegram maintenance and
