@@ -32,6 +32,9 @@ Commits. No public release has been made.
 - Corrected the provenance record: initial access used the community autopayload
   from Thingino discussion #1043, based on GPL-3.0 Decloud, and is not included
   in this repository. Added the public `anyka` default-password warning.
+- Adopted GPL-3.0 for this repository and added a dedicated out-of-scope
+  [root access](docs/root-access.md) reference without bundling an exploit,
+  firmware image or flashing tool.
 
 ### Changed
 

@@ -19,8 +19,8 @@ The autopayload, its firmware images, vendor binaries and the resulting root
 filesystem are **not included** in this repository. Decloud is GPL-3.0; the
 autopayload is described by its author as a quick edit of Decloud, so GPL-3.0
 obligations may apply to it. The project-specific manager code was developed on
-the resulting rooted environment. A license audit is required before publishing
-this repository; do not assume that MIT or Apache-2.0 can be applied.
+the resulting rooted environment. This repository is licensed under GPL-3.0;
+the external payload and firmware remain separate and are not bundled.
 
 The community payload uses the well-known default root password `anyka`. Change
 it, including the recovery copies, before exposing the camera to a network.
@@ -43,5 +43,7 @@ FFmpeg was used in an abandoned Full HD-photo experiment. It is not required,
 redistributed, built or launched by this repository. The private experiment's
 third-party binary and GPL material remain outside this source import.
 
-No distribution license is chosen for this private project. Decide that
-explicitly after the GPL-3.0/autopayload provenance review described above.
+This repository is licensed under GPL-3.0. The external autopayload and
+Decloud-derived firmware are not included and remain under their own GPL-3.0
+terms; preserve the attribution in [ACKNOWLEDGEMENTS](../ACKNOWLEDGEMENTS.md).
+See [root access](root-access.md) for the out-of-scope external access path.

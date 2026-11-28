@@ -25,8 +25,9 @@ An exact-match firmware does **not** imply root access. The verified developer
 unit was initially rooted with the community autopayload from Thingino discussion
 #1043, which is a firmware modification/flash based on berobloom's GPL-3.0
 Decloud. That payload is not included here, is not a generic root method, and
-must be obtained and reviewed separately. The well-known default root password
-`anyka` comes from that payload; it is public and must be changed.
+must be obtained and reviewed separately; see [root access](root-access.md). The
+well-known default root password `anyka` comes from that payload; it is public
+and must be changed.
 
 Factory units can use a per-device password, a locked telnet/SSH service, a
 read-only root filesystem or a different secure-boot policy. The SD recovery

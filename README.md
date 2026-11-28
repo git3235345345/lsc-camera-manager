@@ -16,6 +16,11 @@ not sufficient: the device must also provide root access, a tested recovery
 path, a writable `/etc/config`, a device-specific startup hook, and native SDK
 exports/addresses that match the built module.
 
+Root access itself is out of scope: this repository does not contain a root
+exploit, firmware image or flashing tool. See
+[root access and the external payload](docs/root-access.md). A stock camera
+cannot install this manager directly.
+
 A new camera with the same model name but a different firmware build is not
 automatically compatible. Do not install this on a camera without a verified
 root and recovery path; a mismatch can brick the device or break recording.
@@ -106,6 +111,11 @@ The web interface uses HTTP Basic authentication and CSRF protection, not HTTPS.
 Use it only on a trusted local network; use a VPN for remote access. Do not expose
 management or the native camera services directly to the internet.
 
-This repository deliberately has no open-source distribution license yet.
-See [LICENSE](LICENSE), [SECURITY.md](SECURITY.md) and
+Copyright (C) 2026 LSC Camera Manager contributors.
+
+This project is licensed under **GPL-3.0**; see [LICENSE](LICENSE). The external
+community autopayload/Decloud is not included and remains under its own GPL-3.0
+terms; see [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) and
+[root access](docs/root-access.md). No vendor firmware, SDK binaries or recovery
+images are distributed here. See also [SECURITY.md](SECURITY.md) and
 [third-party references](docs/provenance.md).

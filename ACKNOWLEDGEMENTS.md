@@ -16,14 +16,13 @@ The thread describes it as an assembly/quick edit of:
 The autopayload, firmware images, vendor binaries, root filesystem and recovery
 files are **not distributed in this repository**. They remain subject to their
 own authors' terms. In particular, Decloud is GPL-3.0, and the autopayload is
-described as a quick edit of it; review the GPL-3.0 obligations before
-redistributing any derived payload or firmware. This repository's own license is
-still undecided and must not be assumed to be MIT/Apache-2.0 until that review is
-complete.
+described as a quick edit of it. This repository is licensed under GPL-3.0;
+the external payload/firmware is not bundled and remains subject to its authors'
+GPL-3.0 terms. Preserve the attributions above when redistributing the project.
 
 The payload uses the public default root password `anyka`. Change it on the
 camera and in every recovery copy before network exposure.
 
-The manager code, UI, tests and documentation in this repository are the
-project's own work; the community payload was the initial access route, not a
-bundled code dependency.
+No autopayload files are tracked in this repository. If any startup or recovery
+script was derived from community work, identify it and preserve the upstream
+license and attribution.
