@@ -110,7 +110,7 @@
       </div>
 
       <p class="preview-note">
-        <span>Preview is about 3 frames per second, without audio. For smooth video use <code id="rtspLink">rtsp://192.0.2.33:554/sub_ch</code></span>
+        <span>Preview is about 3 frames per second, without audio. For smooth video use <code id="rtspLink">rtsp://camera.local:554/sub_ch</code></span>
         <button id="copyRtsp" class="link-btn" type="button">Copy RTSP link</button>
       </p>
 
@@ -295,7 +295,7 @@
               <div class="form-actions"><button class="btn primary" type="submit">Apply and test</button><button id="networkPrevious" class="btn" type="button">Restore previous settings</button></div>
               <p class="note">The camera keeps the current working configuration until the new one is confirmed. Without a connection it automatically rolls back.</p>
             </form>
-            <details class="advanced"><summary><span>Advanced</span><small>RTSP and stream details</small></summary><div class="adv-body"><label class="field">RTSP URL<input id="rtspAdvanced" readonly value="rtsp://192.0.2.33:554/sub_ch"></label><button type="button" id="copyRtspAdvanced" class="btn">Copy RTSP URL</button></div></details>
+            <details class="advanced"><summary><span>Advanced</span><small>RTSP and stream details</small></summary><div class="adv-body"><label class="field">RTSP URL<input id="rtspAdvanced" readonly value="rtsp://camera.local:554/sub_ch"></label><button type="button" id="copyRtspAdvanced" class="btn">Copy RTSP URL</button></div></details>
           </section>
 
           <section id="settings-maintenance" class="settings-panel panel hidden">
