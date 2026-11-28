@@ -3,7 +3,7 @@
 Local management, motion recording and Telegram notifications for a verified
 LSC indoor camera using the Anyka AK3918AV130 and GC20C3 sensor.
 
-**Status:** private hardware-specific project. The current implementation was
+**Status:** experimental, hardware-specific project. The current implementation was
 validated on one camera; this is not a universal firmware or a flash installer.
 The management interface is in English.
 
