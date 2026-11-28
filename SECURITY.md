@@ -6,6 +6,9 @@ Rotate any accidentally disclosed credential before cleaning repository history.
 
 ## Boundaries
 
+- The community autopayload used for initial access sets the public default root
+  password `anyka`. Change it, including the recovery copies, before connecting
+  the camera to any shared network.
 - Management is LAN-only HTTP with Basic auth and CSRF protection. Credentials
   are not encrypted in transit on that LAN. Prefer VPN access from outside it.
 - Root/telnet access and the vendor RTSP service have their own security properties;

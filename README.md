@@ -19,6 +19,14 @@ exports/addresses that match the built module.
 A new camera with the same model name but a different firmware build is not
 automatically compatible. Do not install this on a camera without a verified
 root and recovery path; a mismatch can brick the device or break recording.
+
+The verified unit's initial access came from the community autopayload in
+[Thingino discussion #1043](https://github.com/themactep/thingino-firmware/discussions/1043),
+assembled from berobloom's GPL-3.0 Decloud firmware, an SD boot hijack and a
+flash tool. That payload and firmware are not part of this repository, and it is
+not a generic root method. A stock camera must complete that risky first step
+separately. See [acknowledgements](ACKNOWLEDGEMENTS.md); the default `anyka` root
+password from that payload is public and must be changed.
 See [porting and exact-match installation](docs/porting.md).
 
 ## Features

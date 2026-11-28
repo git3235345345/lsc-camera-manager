@@ -29,6 +29,9 @@ Commits. No public release has been made.
 - Added an exact-match porting and installation checklist, including the root,
   recovery, boot-hook and firmware-fingerprint requirements that are not
   supplied by a retail camera.
+- Corrected the provenance record: initial access used the community autopayload
+  from Thingino discussion #1043, based on GPL-3.0 Decloud, and is not included
+  in this repository. Added the public `anyka` default-password warning.
 
 ### Changed
 

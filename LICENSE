@@ -4,4 +4,6 @@ Copyright remains with the respective copyright holders.
 
 Vendor firmware, SDK binaries, toolchains, TLS certificates, and third-party
 utilities are not included. They remain subject to their own licenses.
-Select and review an explicit license before any public release.
+Select and review an explicit license before any public release. The initial
+access path used a community autopayload based on GPL-3.0 Decloud; complete that
+license review first and do not assume a permissive license.

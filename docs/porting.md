@@ -21,12 +21,17 @@ writing to flash.
 
 ## Root and recovery are prerequisites
 
-An exact-match firmware does **not** imply root access. Factory units can use a
-per-device password, a locked telnet/SSH service, a read-only root filesystem or
-a different secure-boot policy. The project password (`anyka` on the verified
-unit) is a local project credential; it is not a factory default for every LSC
-camera. The SD recovery files are likewise tied to the verified vendor behavior;
-do not copy them onto an unknown camera and assume they will run.
+An exact-match firmware does **not** imply root access. The verified developer
+unit was initially rooted with the community autopayload from Thingino discussion
+#1043, which is a firmware modification/flash based on berobloom's GPL-3.0
+Decloud. That payload is not included here, is not a generic root method, and
+must be obtained and reviewed separately. The well-known default root password
+`anyka` comes from that payload; it is public and must be changed.
+
+Factory units can use a per-device password, a locked telnet/SSH service, a
+read-only root filesystem or a different secure-boot policy. The SD recovery
+files are likewise tied to the verified vendor behavior; do not copy them onto an
+unknown camera and assume they will run.
 
 Before installing anything:
 
