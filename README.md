@@ -32,7 +32,8 @@ flash tool. That payload and firmware are not part of this repository, and it is
 not a generic root method. A stock camera must complete that risky first step
 separately. See [acknowledgements](ACKNOWLEDGEMENTS.md); the default `anyka` root
 password from that payload is public and must be changed.
-See [porting and exact-match installation](docs/porting.md).
+See the [installation tutorial](docs/installation.md) and
+[porting and exact-match installation](docs/porting.md).
 
 ## Features
 

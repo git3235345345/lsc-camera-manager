@@ -35,6 +35,9 @@ Commits. No public release has been made.
 - Adopted GPL-3.0 for this repository and added a dedicated out-of-scope
   [root access](docs/root-access.md) reference without bundling an exploit,
   firmware image or flashing tool.
+- Added an English exact-match [installation tutorial](docs/installation.md)
+  covering build, backup, transfer, installation, boot hook, verification and
+  rollback.
 
 ### Changed
 

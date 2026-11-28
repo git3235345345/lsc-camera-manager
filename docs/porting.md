@@ -66,6 +66,9 @@ the device-specific hook before running them.
 6. Keep a current configuration backup; after changes, verify the boot hook,
    root access and recovery again.
 
+The full step-by-step procedure is in the
+[installation tutorial](installation.md).
+
 ## Rollback
 
 Keep the previous working programs, configs and boot hook outside the camera.
