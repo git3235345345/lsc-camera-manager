@@ -26,6 +26,10 @@ Commits. No public release has been made.
 
 ### Documentation
 
+- Added an explicit AI disclosure: the implementation, tests, documentation,
+  UI and deployment scripts were produced end-to-end with an AI coding agent,
+  with human requirements, review and hardware testing.
+
 - Added an exact-match porting and installation checklist, including the root,
   recovery, boot-hook and firmware-fingerprint requirements that are not
   supplied by a retail camera.

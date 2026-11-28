@@ -7,6 +7,11 @@ LSC indoor camera using the Anyka AK3918AV130 and GC20C3 sensor.
 validated on one camera; this is not a universal firmware or a flash installer.
 The management interface is in English.
 
+**AI disclosure:** this project was built end-to-end with an AI coding agent.
+AI-generated code and documentation can contain mistakes. The maintainer set
+the requirements, reviewed the work and tested it on the physical camera. See
+[AI_DISCLOSURE.md](AI_DISCLOSURE.md).
+
 ## Supported hardware and installation reality
 
 This repository is **not a firmware image** and does not contain a generic
